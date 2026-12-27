@@ -63,18 +63,14 @@
 @section('content')
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="fa fa-check-circle mr-2"></i>{{ session('success') }}
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
+            <i class="fa fa-check-circle me-2"></i>{{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
     @if(session('error'))
         <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <i class="fa fa-exclamation-triangle mr-2"></i>{{ session('error') }}
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
+            <i class="fa fa-exclamation-triangle me-2"></i>{{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
 
@@ -85,16 +81,16 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom">
                     <div>
                         <h3 class="tile-title mb-1">
-                            <i class="text-primary mr-2"></i>Status Pendaftaran Bidang Lomba ({{ \Illuminate\Support\Facades\Auth::user()->name }})
+                            <i class="text-primary me-2"></i>Status Pendaftaran Bidang Lomba ({{ \Illuminate\Support\Facades\Auth::user()->name }})
                         </h3>
                         <!-- <p class="text-muted small mb-0">Kontrol akses pendaftaran peserta untuk seluruh bidang lomba yang dikelola oleh ormawa Anda.</p> -->
                     </div>
                     <div class="bulk-btn-group mt-2 mt-md-0">
                         <button type="button" class="btn btn-outline-danger shadow-sm" id="btn-tutup-semua" onclick="toggleAllRegistration(0)">
-                            <i class="fa fa-lock mr-1"></i> Tutup Semua Pendaftaran
+                            <i class="fa fa-lock me-1"></i> Tutup Semua Pendaftaran
                         </button>
                         <button type="button" class="btn btn-outline-success shadow-sm" id="btn-buka-semua" onclick="toggleAllRegistration(1)">
-                            <i class="fa fa-unlock mr-1"></i> Buka Semua Pendaftaran
+                            <i class="fa fa-unlock me-1"></i> Buka Semua Pendaftaran
                         </button>
                     </div>
                 </div>
@@ -102,7 +98,7 @@
                 @if(isset($kategorisOrmawa) && $kategorisOrmawa->count() > 0)
                     <div class="table-responsive">
                         <table class="table table-hover table-bordered align-middle">
-                            <thead class="thead-light">
+                            <thead class="table-light">
                                 <tr>
                                     <th style="width: 50px;" class="text-center">#</th>
                                     <th>Bidang Lomba</th>
@@ -115,18 +111,18 @@
                             <tbody>
                                 @foreach($kategorisOrmawa as $index => $kat)
                                     <tr id="row-kategori-{{ $kat->id }}">
-                                        <td class="text-center font-weight-bold">{{ $index + 1 }}</td>
+                                        <td class="text-center fw-bold">{{ $index + 1 }}</td>
                                         <td>
                                             <strong>{{ $kat->nama_kategori }}</strong>
                                         </td>
                                         <td>
                                             <a href="{{ route('kompetisi.index', ['kategori' => $kat->kategori]) }}" target="_blank" class="text-primary small">
-                                                <i class="fa fa-external-link mr-1"></i> /kompetisi/{{ $kat->kategori }}
+                                                <i class="fa fa-external-link me-1"></i> /kompetisi/{{ $kat->kategori }}
                                             </a>
                                         </td>
                                         <td class="text-center">
-                                            <span class="badge badge-info px-2 py-1" style="font-size: 0.85rem;">
-                                                <i class="fa fa-users mr-1"></i> {{ $kat->tims_count ?? 0 }} Tim
+                                            <span class="badge text-bg-info px-2 py-1" style="font-size: 0.85rem;">
+                                                <i class="fa fa-users me-1"></i> {{ $kat->tims_count ?? 0 }} Tim
                                             </span>
                                         </td>
                                         <td class="text-center" id="status-col-{{ $kat->id }}">
@@ -142,12 +138,12 @@
                                         </td>
                                         <td class="text-center" id="action-col-{{ $kat->id }}">
                                             @if($kat->is_open ?? true)
-                                                <button type="button" class="btn btn-sm btn-danger btn-toggle-status" onclick="toggleSingleRegistration({{ $kat->id }}, '{{ addslashes($kat->nama_kategori) }}')">
-                                                    <i class="fa fa-lock mr-1"></i> Tutup
+                                                <button type="button" class="btn btn-sm btn-danger btn-toggle-status" onclick="toggleSingleRegistration('{{ $kat->id }}', '{{ addslashes($kat->nama_kategori) }}')">
+                                                    <i class="fa fa-lock me-1"></i> Tutup
                                                 </button>
                                             @else
-                                                <button type="button" class="btn btn-sm btn-success btn-toggle-status" onclick="toggleSingleRegistration({{ $kat->id }}, '{{ addslashes($kat->nama_kategori) }}')">
-                                                    <i class="fa fa-unlock mr-1"></i> Buka
+                                                <button type="button" class="btn btn-sm btn-success btn-toggle-status" onclick="toggleSingleRegistration('{{ $kat->id }}', '{{ addslashes($kat->nama_kategori) }}')">
+                                                    <i class="fa fa-unlock me-1"></i> Buka
                                                 </button>
                                             @endif
                                         </td>
@@ -158,7 +154,7 @@
                     </div>
                 @else
                     <div class="alert alert-info mb-0">
-                        <i class="fa fa-info-circle mr-2"></i>Tidak ada kategori lomba yang terhubung dengan akun ormawa ini.
+                        <i class="fa fa-info-circle me-2"></i>Tidak ada kategori lomba yang terhubung dengan akun ormawa ini.
                     </div>
                 @endif
             </div>
@@ -185,103 +181,112 @@
 {{--Custom Javascript--}}
 
 @section('js')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highcharts/6.0.6/highcharts.js" charset="utf-8"></script>
-
-    {!! $totalTimChart->script() !!}
-    {!! $totalPesertaChart->script() !!}
+    <div id="idle-chart-scripts" hidden>
+        {!! $totalTimChart->script() !!}
+        {!! $totalPesertaChart->script() !!}
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('#idle-chart-scripts script').forEach(function (oldScript) {
+                var script = document.createElement('script');
+                script.textContent = oldScript.textContent;
+                document.body.appendChild(script);
+            });
+        });
+    </script>
 
     <script>
         function toggleSingleRegistration(kategoriId, namaKategori) {
-            var actionCol = $('#action-col-' + kategoriId);
-            var btn = actionCol.find('button');
-            btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin mr-1"></i> Memproses...');
+                        var actionCol = $('#action-col-' + kategoriId);
+                        var btn = actionCol.find('button');
+                        btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin me-1"></i> Memproses...');
 
-            $.ajax({
-                url: "{{ url('admin/kategori/toggle') }}/" + kategoriId,
-                type: "POST",
-                dataType: "json",
-                success: function(response) {
-                    if (response.success) {
-                        var statusCol = $('#status-col-' + kategoriId);
-                        if (response.is_open) {
-                            statusCol.html('<span class="badge-status-open"><i class="fa fa-check-circle"></i> Terbuka</span>');
-                            actionCol.html('<button type="button" class="btn btn-sm btn-danger btn-toggle-status" onclick="toggleSingleRegistration(' + kategoriId + ', \'' + namaKategori + '\')"><i class="fa fa-lock mr-1"></i> Tutup</button>');
-                        } else {
-                            statusCol.html('<span class="badge-status-closed"><i class="fa fa-lock"></i> Ditutup</span>');
-                            actionCol.html('<button type="button" class="btn btn-sm btn-success btn-toggle-status" onclick="toggleSingleRegistration(' + kategoriId + ', \'' + namaKategori + '\')"><i class="fa fa-unlock mr-1"></i> Buka</button>');
-                        }
-                        if (typeof successNotification === 'function') {
-                            successNotification('Berhasil', response.message);
-                        }
-                    } else {
-                        if (typeof errorNotification === 'function') {
-                            errorNotification('Gagal', response.message || 'Terjadi kesalahan.');
-                        }
-                        btn.prop('disabled', false);
+                        $.ajax({
+                            url: "{{ url('admin/kategori/toggle') }}/" + kategoriId,
+                            type: "POST",
+                            dataType: "json",
+                            success: function(response) {
+                                if (response.success) {
+                                    var statusCol = $('#status-col-' + kategoriId);
+                                    if (response.is_open) {
+                                        statusCol.html('<span class="badge-status-open"><i class="fa fa-check-circle"></i> Terbuka</span>');
+                                        actionCol.html('<button type="button" class="btn btn-sm btn-danger btn-toggle-status" onclick="toggleSingleRegistration(\'' + kategoriId + '\', \'' + namaKategori + '\')"><i class="fa fa-lock me-1"></i> Tutup</button>');
+                                    } else {
+                                        statusCol.html('<span class="badge-status-closed"><i class="fa fa-lock"></i> Ditutup</span>');
+                                        actionCol.html('<button type="button" class="btn btn-sm btn-success btn-toggle-status" onclick="toggleSingleRegistration(\'' + kategoriId + '\', \'' + namaKategori + '\')"><i class="fa fa-unlock me-1"></i> Buka</button>');
+                                    }
+                                    if (typeof successNotification === 'function') {
+                                        successNotification('Berhasil', response.message);
+                                    }
+                                } else {
+                                    if (typeof errorNotification === 'function') {
+                                        errorNotification('Gagal', response.message || 'Terjadi kesalahan.');
+                                    }
+                                    btn.prop('disabled', false);
+                                }
+                            },
+                            error: function(xhr) {
+                                var msg = 'Gagal memperbarui status pendaftaran.';
+                                if (xhr.responseJSON && xhr.responseJSON.message) {
+                                    msg = xhr.responseJSON.message;
+                                }
+                                if (typeof errorNotification === 'function') {
+                                    errorNotification('Error', msg);
+                                } else {
+                                    alert(msg);
+                                }
+                                btn.prop('disabled', false);
+                            }
+                        });
                     }
-                },
-                error: function(xhr) {
-                    var msg = 'Gagal memperbarui status pendaftaran.';
-                    if (xhr.responseJSON && xhr.responseJSON.message) {
-                        msg = xhr.responseJSON.message;
-                    }
-                    if (typeof errorNotification === 'function') {
-                        errorNotification('Error', msg);
-                    } else {
-                        alert(msg);
-                    }
-                    btn.prop('disabled', false);
-                }
-            });
-        }
 
-        function toggleAllRegistration(status) {
-            var statusLabel = status === 1 ? 'Membuka' : 'Menutup';
-            var confirmMsg = status === 1 
-                ? 'Apakah Anda yakin ingin MEMBUKA seluruh pendaftaran bidang lomba ormawa ini?'
-                : 'Apakah Anda yakin ingin MENUTUP seluruh pendaftaran bidang lomba ormawa ini?';
+                    function toggleAllRegistration(status) {
+                        var statusLabel = status === 1 ? 'Membuka' : 'Menutup';
+                        var confirmMsg = status === 1 
+                            ? 'Apakah Anda yakin ingin MEMBUKA seluruh pendaftaran bidang lomba ormawa ini?'
+                            : 'Apakah Anda yakin ingin MENUTUP seluruh pendaftaran bidang lomba ormawa ini?';
 
-            if (!confirm(confirmMsg)) {
-                return;
-            }
-
-            var btnId = status === 1 ? '#btn-buka-semua' : '#btn-tutup-semua';
-            var originalText = $(btnId).html();
-            $(btnId).prop('disabled', true).html('<i class="fa fa-spinner fa-spin mr-1"></i> ' + statusLabel + '...');
-
-            $.ajax({
-                url: "{{ route('admin.kategori.toggle-all') }}",
-                type: "POST",
-                data: { status: status },
-                dataType: "json",
-                success: function(response) {
-                    $(btnId).prop('disabled', false).html(originalText);
-                    if (response.success) {
-                        if (typeof successNotification === 'function') {
-                            successNotification('Berhasil', response.message);
+                        if (!confirm(confirmMsg)) {
+                            return;
                         }
-                        setTimeout(function() {
-                            location.reload();
-                        }, 800);
-                    } else {
-                        if (typeof errorNotification === 'function') {
-                            errorNotification('Gagal', response.message || 'Terjadi kesalahan.');
-                        }
+
+                        var btnId = status === 1 ? '#btn-buka-semua' : '#btn-tutup-semua';
+                        var originalText = $(btnId).html();
+                        $(btnId).prop('disabled', true).html('<i class="fa fa-spinner fa-spin me-1"></i> ' + statusLabel + '...');
+
+                        $.ajax({
+                            url: "{{ route('admin.kategori.toggle-all') }}",
+                            type: "POST",
+                            data: { status: status },
+                            dataType: "json",
+                            success: function(response) {
+                                $(btnId).prop('disabled', false).html(originalText);
+                                if (response.success) {
+                                    if (typeof successNotification === 'function') {
+                                        successNotification('Berhasil', response.message);
+                                    }
+                                    setTimeout(function() {
+                                        location.reload();
+                                    }, 800);
+                                } else {
+                                    if (typeof errorNotification === 'function') {
+                                        errorNotification('Gagal', response.message || 'Terjadi kesalahan.');
+                                    }
+                                }
+                            },
+                            error: function(xhr) {
+                                $(btnId).prop('disabled', false).html(originalText);
+                                var msg = 'Gagal memperbarui status pendaftaran massal.';
+                                if (xhr.responseJSON && xhr.responseJSON.message) {
+                                    msg = xhr.responseJSON.message;
+                                }
+                                if (typeof errorNotification === 'function') {
+                                    errorNotification('Error', msg);
+                                } else {
+                                    alert(msg);
+                                }
+                            }
+                        });
                     }
-                },
-                error: function(xhr) {
-                    $(btnId).prop('disabled', false).html(originalText);
-                    var msg = 'Gagal memperbarui status pendaftaran massal.';
-                    if (xhr.responseJSON && xhr.responseJSON.message) {
-                        msg = xhr.responseJSON.message;
-                    }
-                    if (typeof errorNotification === 'function') {
-                        errorNotification('Error', msg);
-                    } else {
-                        alert(msg);
-                    }
-                }
-            });
-        }
     </script>
 @endsection

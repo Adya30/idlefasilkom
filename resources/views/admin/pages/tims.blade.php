@@ -21,7 +21,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="tile">
-                <div class="form-group">
+                <div class="mb-3">
                     <a href="{{ route('admin.export.tims') }}"
                        class="btn btn-success"><span class="fa fa-file-excel-o"></span>Cetak XLS</a>
                 </div>
@@ -59,21 +59,20 @@
     {{--<script src="//cdn.datatables.net/1.10.7/js/jquery.dataTables.min.js"></script>--}}
     <script>
         function deletePost(id) {
-            var c = confirm("Are you sure delete this tim?");
-            if (c == true) {
-                url = $('#delete-form').attr('action');
-                url = url.substring(0, url.length - 2) + id;
-                url = $('#delete-form').attr('action', url);
-                // return;
-                $('#delete-form').submit();
-            } else {
+                    var c = confirm("Are you sure delete this tim?");
+                    if (c == true) {
+                        url = $('#delete-form').attr('action');
+                        url = url.substring(0, url.length - 2) + id;
+                        url = $('#delete-form').attr('action', url);
+                        // return;
+                        $('#delete-form').submit();
+                    } else {
 
-            }
-        }
-    </script>
+                    }
+                }</script>
 
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             $('#tim-table').DataTable({
                 processing: false,
                 serverSide: true,
@@ -88,8 +87,8 @@
                     {
                         data: 'id',
                         render: function (data, type, row) {
-                          content = "<a href=\"/admin/tim/" + data +"/edit/\" class=\"btn btn-sm btn-info fa fa-pencil\" title='Edit tim' data-toggle='tooltip'></a>";
-                          content += "<button onclick=\"deletePost(" + data + ")\" class=\"btn btn-sm btn-danger fa fa-trash\" title='Hapus' data-toggle='tooltip'></button> </center>";
+                          content = "<a href=\"/admin/tim/" + data +"/edit/\" class=\"btn btn-sm btn-info fa fa-pencil\" title='Edit tim' data-bs-toggle='tooltip'></a>";
+                          content += "<button onclick=\"deletePost(' + data + ')\" class=\"btn btn-sm btn-danger fa fa-trash\" title='Hapus' data-bs-toggle='tooltip'></button> </center>";
                             return content;
                         }
                     }

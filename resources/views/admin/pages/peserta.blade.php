@@ -16,7 +16,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="tile">
-                <div class="form-group">
+                <div class="mb-3">
                     <a href="{{ route('admin.export.pesertas') }}"
                        class="btn btn-success"><span class="fa fa-file-excel-o"></span> Cetak XLS</a>
                 </div>
@@ -46,7 +46,7 @@
 {{--Custom Javascript--}}
 @section('js')
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             $('#peserta-table').DataTable({
                 processing: false,
                 serverSide: true,

@@ -27,7 +27,7 @@
                 <h3 class="tile-title">Edit Post</h3>
                 <form method="post" action="{{ route('admin.post.update', ['post' => $post->id]) }}">
                     @csrf
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="titlePost">Judul</label>
                         <input class="form-control" id="titlePost" type="text" aria-describedby="titleHelp" name="title"
                                placeholder="Enter Title" value="{{ $post->title }}" required>
@@ -35,7 +35,7 @@
                             Judul
                         </small>
                     </div>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <div class="row">
                             <div class="col-md-3">
                                 <label for="titlePost">Category</label>
@@ -55,7 +55,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="postDescription">Description</label>
                         <textarea class="form-control" name="description" rows="10" required id="editor">{{ $post->description }}</textarea>
                     </div>
@@ -73,7 +73,6 @@
 {{--Custom Javascript--}}
 
 @section('js')
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
     <script type="text/javascript"
             src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.25.0/codemirror.min.js"></script>
     <script type="text/javascript"

@@ -2,21 +2,16 @@
 
 namespace App\Http\Controllers\Admin;
 
-use Illuminate\Support\Facades\Session;
-use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Hash;
 use App\Charts\DoughnutChart;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use App\Kategori;
+use App\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
-
     public function index()
     {
         $totalTimChart = new DoughnutChart;
@@ -109,15 +104,26 @@ class AdminController extends Controller
       return view('auth.passwords.change');
     }
     public function PostPassword(Request $request){
-        $id = $request['user'];
-        $user = User::findOrFail($id);
-        if( $user && strlen($request['password'])>= 8 ){
-            $user->update([
-              'password' => Hash::make($request['password']),
-            ]);
-            return redirect()->route('admin.dashboard')->with('success', 'Kata sandi berhasil diubah');
-        }else{
-            return redirect()->route('admin.dashboard')->with('error', 'Kesalahan dalam mengubah sandi');
-        }
+        $user = Auth::user();
+
+        $request->validate([
+            'current_password' => [
+                'required',
+                'string',
+                function ($attribute, $value, $fail) use ($user) {
+                    if (!Hash::check($value, $user->password)) {
+                        $fail('Password saat ini tidak sesuai.');
+                    }
+                },
+            ],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $user->update([
+            'password' => Hash::make($request->password),
+        ]);
+        $request->session()->regenerate();
+
+        return redirect()->route('admin.dashboard')->with('success', 'Kata sandi berhasil diubah');
     }
 }

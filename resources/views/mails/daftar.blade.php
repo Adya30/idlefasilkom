@@ -24,9 +24,9 @@
                 Discord
             </a>            
             <p>Silahkan submit write up dengan klik tombol dibawah : </p>
-        @elseif ($kategori->id_ormawa == 1)
+        @elseif ($kategori->isOrmawa('Himasif'))
             <p>Silahkan submit karya tulis dan poster dengan klik tombol dibawah : </p>
-            @elseif ($kategori->id_ormawa == 2)
+            @elseif ($kategori->isOrmawa('Himatif'))
                 <p>Silahkan submit karya tulis dengan klik tombol di bawah ini : </p>
         @else
             <p>Silahkan submit karya tulis dengan klik tombol dibawah : </p>
@@ -36,7 +36,7 @@
         	'title' => 'Submit',
         	'link' => route('kompetisi.submit.index', ['token' => $kode])])
 
-            @if ($kategori->id_ormawa == 2 || in_array($kategori->kategori, ['uiux', 'iot', 'game', 'gamedev', 'game-dev', 'animasi', 'data-mining']))
+            @if ($kategori->isOrmawa('Himatif') || in_array($kategori->kategori, ['uiux', 'iot', 'game', 'gamedev', 'game-dev', 'animasi', 'data-mining']))
                 @include('beautymail::templates.sunny.contentStart')
                 <p> Link Grup WhatsApp :
                     <a href="https://bit.ly/GrupPesertaITEC2026">bit.ly/GrupPesertaITEC2026</a>

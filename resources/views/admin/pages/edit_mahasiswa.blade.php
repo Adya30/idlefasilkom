@@ -25,22 +25,22 @@
                 <form method="post" action="{{ route('admin.mahasiswa.update', ['mahasiswa' => $mahasiswa->nim]) }}">
                     @csrf
                     @method('PATCH')
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="titlePost">NIM</label>
                         <input class="form-control" id="titlePost" type="text" value="{{ $mahasiswa->nim }}" disabled>
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="titlePost">Nama</label>
                         <input class="form-control" id="titlePost" type="text" value="{{ $mahasiswa->nama }}" name="nama">
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="titlePost">Email</label>
                         <input class="form-control" id="titlePost" type="text"value="{{ $mahasiswa->email }}" name="email">
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="titlePost">No HP</label>
                         <input class="form-control" id="titlePost" type="text" value="{{ $mahasiswa->no_hp }}" name="no_hp">
                     </div>

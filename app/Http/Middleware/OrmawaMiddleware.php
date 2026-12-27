@@ -2,38 +2,39 @@
 
 namespace App\Http\Middleware;
 
-use App\Ormawa;
 use App\Kategori;
 use Closure;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class OrmawaMiddleware
 {
     /**
      * Handle an incoming request.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
-     * @return mixed
      */
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next)
     {
-        $kategoris = Kategori::select('kategori')->where('id_ormawa', Auth::user()->id_ormawa)->get();
+        $user = Auth::user();
+        if (!$user) {
+            abort(403);
+        }
 
-        $allow = false;
+        $param = (string) $request->route()->parameter('kategori');
 
-        foreach ($kategoris as $kategori){
-            if($kategori->kategori == $request->route()->parameter('kategori')){
-                $allow = true;
+        if ($user->isSuperadmin()) {
+            return $next($request);
+        }
+
+        $kategoris = Kategori::select('id', 'kategori')
+            ->where('id_ormawa', $user->id_ormawa)
+            ->get();
+
+        foreach ($kategoris as $kategori) {
+            if ((string) $kategori->kategori === $param || (string) $kategori->id === $param) {
+                return $next($request);
             }
         }
 
-        if($allow){
-            return $next($request);
-        } else {
-//            return $next($request);
-            return redirect()->route('admin.dashboard');
-        }
-
+        abort(403, 'Anda tidak memiliki akses ke kategori ini.');
     }
 }

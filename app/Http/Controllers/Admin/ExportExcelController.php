@@ -16,26 +16,37 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ExportExcelController extends Controller
 {
+    private function authorizeKategori($kategori): Kategori
+    {
+        $kat = Kategori::findOrFail($kategori);
+        if (!Auth::user()->ownsKategori($kat)) {
+            abort(403, 'Anda tidak memiliki akses ke kategori ini.');
+        }
+        return $kat;
+    }
+
     public function exportPenyisihan1($kategori){
-        $nama_kategori = Kategori::findOrFail($kategori)->nama_kategori;
-        $safe_nama = str_replace(['/', '\\'], '-', $nama_kategori);
-        return Excel::download(new PesertaExport($kategori), "Peserta Tahap 1 $safe_nama.xlsx");
+        $kat = $this->authorizeKategori($kategori);
+        $safe_nama = str_replace(['/', '\\'], '-', $kat->nama_kategori);
+        return Excel::download(new PesertaExport($kat->id), "Peserta Tahap 1 $safe_nama.xlsx");
     }
 
     public function exportPenyisihan2($kategori){
-        $nama_kategori = Kategori::findOrFail($kategori)->nama_kategori;
-        $safe_nama = str_replace(['/', '\\'], '-', $nama_kategori);
-        return Excel::download(new PesertaExport($kategori, 2), "Peserta Tahap 2 $safe_nama.xlsx");
+        $kat = $this->authorizeKategori($kategori);
+        $safe_nama = str_replace(['/', '\\'], '-', $kat->nama_kategori);
+        return Excel::download(new PesertaExport($kat->id, 2), "Peserta Tahap 2 $safe_nama.xlsx");
     }
 
     public function exportFinal($kategori){
-        $nama_kategori = Kategori::findOrFail($kategori)->nama_kategori;
-        $safe_nama = str_replace(['/', '\\'], '-', $nama_kategori);
-        return Excel::download(new PesertaExport($kategori, 3), "Peserta Final $safe_nama.xlsx");
+        $kat = $this->authorizeKategori($kategori);
+        $safe_nama = str_replace(['/', '\\'], '-', $kat->nama_kategori);
+        return Excel::download(new PesertaExport($kat->id, 3), "Peserta Final $safe_nama.xlsx");
     }
 
     public function exportTims(){
-        return Excel::download(new TimExport(), 'Tim Seluruh Lomba IDLe.xlsx');
+        $user = Auth::user();
+        $idOrmawa = $user->isSuperadmin() ? null : $user->id_ormawa;
+        return Excel::download(new TimExport($idOrmawa), 'Tim Seluruh Lomba IDLe.xlsx');
     }
 
     public function exportPesertas(){

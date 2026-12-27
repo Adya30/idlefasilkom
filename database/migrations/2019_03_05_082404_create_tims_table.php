@@ -4,18 +4,18 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateTimsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('tims', function (Blueprint $table) {
-            $table->increments('id');
-            $table->integer('id_kategori')->unsigned();
+            $table->uuid('id')->primary();
+            $table->uuid('id_kategori');
             $table->string('nama_tim')->unique();
             $table->string('ketua_tim');
             $table->string('submissionid', 32);
@@ -29,8 +29,8 @@ class CreateTimsTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         //
     }
-}
+};

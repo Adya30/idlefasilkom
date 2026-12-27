@@ -5,10 +5,57 @@ use App\Http\Controllers\Controller;
 
 use App\Kategori;
 use App\Post;
+use App\Support\PostContentSanitizer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller
 {
+    /**
+     * Kategori yang boleh dipakai user saat membuat/mengubah post.
+     */
+    private function allowedKategoriSlugs(): array
+    {
+        $user = Auth::user();
+        if ($user->isSuperadmin()) {
+            return array_merge(['Umum'], Kategori::pluck('kategori')->all());
+        }
+
+        $own = Kategori::where('id_ormawa', $user->id_ormawa)->pluck('kategori')->all();
+        return array_values(array_unique(array_merge(['Umum'], $own)));
+    }
+
+    private function authorizePost(Post $post): void
+    {
+        if (!in_array($post->kategori, $this->allowedKategoriSlugs(), true)) {
+            abort(403, 'Anda tidak memiliki akses ke post ini.');
+        }
+    }
+
+    private function validatePost(Request $request): array
+    {
+        $allowed = $this->allowedKategoriSlugs();
+
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'kategori' => ['required', 'string', function ($attribute, $value, $fail) use ($allowed) {
+                if (!in_array($value, $allowed, true)) {
+                    $fail('Kategori tidak valid.');
+                }
+            }],
+            'description' => ['required', 'string', 'max:500000'],
+            'tumbnail' => ['nullable', 'string', 'max:2048', function ($attribute, $value, $fail) {
+                if ($value !== null && $value !== '' && !preg_match('#^(https?://|/)#i', $value) || preg_match('/[\x00-\x1F\x7F]/', (string) $value)) {
+                    $fail('URL tumbnail tidak valid.');
+                }
+            }],
+        ]);
+
+        $validated['description'] = PostContentSanitizer::clean($validated['description']);
+
+        return $validated;
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -16,7 +63,6 @@ class PostController extends Controller
      */
     public function index()
     {
-        // TODO : Return view admin posts management page
         $posts = Post::with('user')->orderBy('created_at', 'desc')->paginate(10);
         return view('admin.pages.posts', compact('posts'));
     }
@@ -28,7 +74,6 @@ class PostController extends Controller
      */
     public function create()
     {
-        // TODO : Return view admin add post
         return view('admin.pages.create_post');
     }
 
@@ -40,20 +85,16 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-        $title = $request->title;
-        $desc = $request->description;
-        $kategori = $request->kategori;
-        $tumbnail = $request->tumbnail;
-        Post::createPost($title, $desc, $kategori, $tumbnail);
+        $data = $this->validatePost($request);
+        Post::createPost($data['title'], $data['description'], $data['kategori'], $data['tumbnail'] ?? null);
 
-        // TODO : Redirect to admin index post
         return redirect()->route('admin.post.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Post  $post
+     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -61,20 +102,21 @@ class PostController extends Controller
         $kategoris = Kategori::get();
         $post = Post::with('user')
         ->findOrFail($id);
-//        return $post;
+        // Sanitasi juga saat tampil untuk melindungi konten lama yang belum tersaring.
+        $post->description = PostContentSanitizer::clean($post->description);
         return view('pages.post', compact('post', 'kategoris'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Post  $post
+     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
     {
-        // TODO : View to edit post
         $post = Post::findOrFail($id);
+        $this->authorizePost($post);
         return view('admin.pages.edit_post', compact('post'));
     }
 
@@ -87,19 +129,11 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
-        $title = $request->title;
-        $desc = $request->description;
-        $kategori = $request->kategori;
-        $tumbnail = $request->tumbnail;
-        $id = $post->id;
+        $this->authorizePost($post);
+        $data = $this->validatePost($request);
 
-        $post = Post::updatePost($id, $title, $desc, $kategori, $tumbnail);
-        if(!$post){
-            // TODO : Return if post not found
-            return redirect()->route('admin.post.index');
-        }
+        Post::updatePost($post->id, $data['title'], $data['description'], $data['kategori'], $data['tumbnail'] ?? null);
 
-        // TODO : Return redirect to post index
         return redirect()->route('admin.post.index');
     }
 
@@ -111,8 +145,9 @@ class PostController extends Controller
      */
     public function destroy($id)
     {
-        $post = Post::deletePost($id);
+        $post = Post::findOrFail($id);
+        $this->authorizePost($post);
+        Post::deletePost($post->id);
         return redirect()->route('admin.post.index');
-        // TODO : If post deleted
     }
 }

@@ -20,22 +20,22 @@
                 <form method="post" action="{{ route('admin.peserta.update', ['peserta' => $mahasiswa->nim]) }}">
                     @csrf
                     @method('PATCH')
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="nim">NIM</label>
                         <input class="form-control" id="nim" type="text" value="{{ $mahasiswa->nim }}" disabled>
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="nama">Nama</label>
                         <input class="form-control" id="nama" type="text" value="{{ $mahasiswa->nama }}" name="nama" required>
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="email">Email</label>
                         <input class="form-control" id="email" type="email" value="{{ $mahasiswa->email }}" name="email" required>
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="no_hp">No HP</label>
                         <input class="form-control" id="no_hp" type="text" value="{{ $mahasiswa->no_hp }}" name="no_hp" required>
                     </div>

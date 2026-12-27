@@ -2,8 +2,9 @@
 
 namespace App\Exports;
 
-use App\Mahasiswa;
+use App\Support\Spreadsheet;
 use App\Tim;
+use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithColumnFormatting;
@@ -17,13 +18,15 @@ class PesertaExport implements FromCollection, WithHeadings, ShouldAutoSize, Wit
 
     public $kategori;
 
-    public function __construct($kategori, $babak=0)
+    public $babak;
+
+    public function __construct($kategori, $babak = 0)
     {
         $this->kategori = $kategori;
         $this->babak = $babak;
     }
 
-    public function collection()
+    public function collection(): Collection
     {
         if($this->babak == 0){
             $tims = Tim::with('pesertas.mahasiswa')->where('id_kategori', $this->kategori)->get();
@@ -37,13 +40,16 @@ class PesertaExport implements FromCollection, WithHeadings, ShouldAutoSize, Wit
         $result = [];
         foreach($tims as $tim){
             foreach ($tim->pesertas as $peserta){
+                if (!$peserta->mahasiswa) {
+                    continue;
+                }
                 $temp = new \stdClass();
-                $temp->kategori = $tim->kategori->nama_kategori;
-                $temp->nama_tim = $tim->nama_tim;
-                $temp->nim = $peserta->mahasiswa->nim;
-                $temp->nama = $peserta->mahasiswa->nama;
-                $temp->email = $peserta->mahasiswa->email;
-                $temp->no_hp = $peserta->mahasiswa->no_hp;
+                $temp->kategori = Spreadsheet::safe($tim->kategori->nama_kategori ?? '-');
+                $temp->nama_tim = Spreadsheet::safe($tim->nama_tim);
+                $temp->nim = Spreadsheet::safe($peserta->mahasiswa->nim);
+                $temp->nama = Spreadsheet::safe($peserta->mahasiswa->nama);
+                $temp->email = Spreadsheet::safe($peserta->mahasiswa->email);
+                $temp->no_hp = Spreadsheet::safe($peserta->mahasiswa->no_hp);
                 array_push($result, $temp);
             }
         }

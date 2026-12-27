@@ -9,6 +9,8 @@ use App\Peserta;
 use App\Tim;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Snowfire\Beautymail\Beautymail;
 
 class KompetisiFinal extends Controller
 {
@@ -33,11 +35,7 @@ class KompetisiFinal extends Controller
     {
         // TODO : Return view create
         $kategori = Kategori::where('kategori', $id_kategori)->get()->first();
-        if ($kategori->id_ormawa == 1 || $kategori->id_ormawa == 2 || $kategori->id_ormawa == 3 || $kategori->id_ormawa == 4 || $kategori->kategori == 'data-mining'){
-            $tims = Tim::where('id_kategori', $kategori->id)->where('babak', '=', 1)->get();
-        } else {
-            $tims = Tim::where('id_kategori', $kategori->id)->where('babak', '=', 2)->get();
-        }
+        $tims = Tim::where('id_kategori', $kategori->id)->where('babak', '=', 1)->get();
         return view('admin.pages.add_final', compact('kategori', 'tims'));
     }
 
@@ -49,18 +47,19 @@ class KompetisiFinal extends Controller
      */
     public function store($id_kategori, Request $request)
     {
-        $tims = $request->tims;
-        if (empty($tims)) {
-            return redirect()->back()->with('error', 'Pilih setidaknya satu tim untuk masuk ke babak final.');
-        }
-
+        $request->validate(['tims' => ['required', 'array']]);
         $tahap = "final";
         $kategori = Kategori::where('kategori', $id_kategori)->first();
         if (!$kategori) {
             return redirect()->back()->with('error', 'Kategori tidak ditemukan.');
         }
 
-        $mailer = app()->make(\Snowfire\Beautymail\Beautymail::class);
+        $tims = Tim::where('id_kategori', $kategori->id)->whereIn('id', (array) $request->tims)->pluck('id')->all();
+        if (empty($tims)) {
+            return redirect()->back()->with('error', 'Pilih setidaknya satu tim untuk masuk ke babak final.');
+        }
+
+        $mailer = app()->make(Beautymail::class);
 
         foreach ($tims as $tim) {
             Tim::updateKompetisi($tim, 3);
@@ -79,7 +78,7 @@ class KompetisiFinal extends Controller
 
                 $email = trim($peserta->mahasiswa->email);
                 try {
-                    if ($kategori->id_ormawa == 2) {
+                    if ($kategori->isOrmawa('Himatif')) {
                         $mailer->send('mails.itec_lolos', compact('tahap', 'tim_', 'kategori', 'nama', 'kode'), function ($message) use ($email) {
                             $message
                                 ->from(config('mail.from.address'), config('mail.from.name'))
@@ -94,9 +93,9 @@ class KompetisiFinal extends Controller
                                 ->subject('Pengumuman Final - ' . $kategori->nama_kategori);
                         });
                     }
-                    \Log::info('Email pengumuman final berhasil dikirim ke: ' . $email . ' untuk tim: ' . $nama);
-                } catch (\Exception $e) {
-                    \Log::error('Gagal kirim email final untuk peserta ' . $email . ' (tim ' . $nama . '): ' . $e->getMessage());
+                    Log::info('Email pengumuman final berhasil dikirim ke: ' . $email . ' untuk tim: ' . $nama);
+                } catch (\Throwable $e) {
+                    Log::error('Gagal kirim email final untuk peserta ' . $email . ' (tim ' . $nama . '): ' . $e->getMessage());
                 }
             }
         }
@@ -118,17 +117,18 @@ class KompetisiFinal extends Controller
 
     public function storeGugur($id_kategori, Request $request)
     {
-        $tims = $request->tims;
-        if (empty($tims)) {
-            return redirect()->back()->with('error', 'Pilih setidaknya satu tim untuk dikirimi pengumuman tidak lolos.');
-        }
-
+        $request->validate(['tims' => ['required', 'array']]);
         $kategori = Kategori::where('kategori', $id_kategori)->first();
         if (!$kategori) {
             return redirect()->back()->with('error', 'Kategori tidak ditemukan.');
         }
 
-        $mailer = app()->make(\Snowfire\Beautymail\Beautymail::class);
+        $tims = Tim::where('id_kategori', $kategori->id)->whereIn('id', (array) $request->tims)->pluck('id')->all();
+        if (empty($tims)) {
+            return redirect()->back()->with('error', 'Pilih setidaknya satu tim untuk dikirimi pengumuman tidak lolos.');
+        }
+
+        $mailer = app()->make(Beautymail::class);
 
         foreach ($tims as $tim) {
             $tim_ = Tim::with('pesertas.mahasiswa')->find($tim);
@@ -151,9 +151,9 @@ class KompetisiFinal extends Controller
                             ->to($email)
                             ->subject('Pengumuman Hasil Babak Penyisihan - ' . $kategori->nama_kategori . ' | IDLe 2026');
                     });
-                    \Log::info('Email tidak lolos berhasil dikirim ke: ' . $email . ' untuk tim: ' . $nama);
-                } catch (\Exception $e) {
-                    \Log::error('Gagal kirim email tidak lolos untuk peserta ' . $email . ' (tim ' . $nama . '): ' . $e->getMessage());
+                    Log::info('Email tidak lolos berhasil dikirim ke: ' . $email . ' untuk tim: ' . $nama);
+                } catch (\Throwable $e) {
+                    Log::error('Gagal kirim email tidak lolos untuk peserta ' . $email . ' (tim ' . $nama . '): ' . $e->getMessage());
                 }
             }
         }
@@ -221,9 +221,11 @@ class KompetisiFinal extends Controller
      */
     public function destroy($kategori, $id)
     {
-        $kat = Kategori::where('kategori', $kategori)->first();
-        $targetBabak = ($kat && ($kat->id_ormawa == 1 || $kat->id_ormawa == 2 || $kat->id_ormawa == 3 || $kat->id_ormawa == 4 || $kat->kategori == 'data-mining')) ? 1 : 2;
-        $tim = Tim::updateKompetisi($id, $targetBabak);
+        $timModel = Tim::with('kategori')->findOrFail($id);
+        if (!Auth::user()->ownsTim($timModel) || ($timModel->kategori->kategori ?? null) !== $kategori) {
+            abort(403, 'Anda tidak memiliki akses ke tim ini.');
+        }
+        Tim::updateKompetisi($id, 1);
         return redirect()->route('admin.final.index', compact('kategori'))->with('success', 'Tim berhasil diturunkan dari final.');
     }
 }

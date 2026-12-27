@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Kategori;
+use App\Ormawa;
 use App\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class HomeController extends Controller
 {
@@ -29,11 +31,13 @@ class HomeController extends Controller
 
         // Pastikan kategori Animasi ikut tampil di beranda jika belum ada di database
         if (!$kategoris->contains('kategori', 'animasi')) {
+            $himatif = Ormawa::where('nama_ormawa', 'Himatif')->first();
             $animasi = new Kategori();
-            $animasi->id = 99;
-            $animasi->id_ormawa = 2; // Himatif
+            $animasi->id = (string) Str::uuid7();
+            $animasi->id_ormawa = $himatif?->id;
             $animasi->nama_kategori = 'Animasi';
             $animasi->kategori = 'animasi';
+            $animasi->setRelation('ormawa', $himatif);
             $kategoris->push($animasi);
         }
 
@@ -66,6 +70,25 @@ class HomeController extends Controller
         return view('pages.home', compact('kategoris', 'posts'));
     }
 
+    public function berita(Request $request)
+    {
+        $kategoris = Kategori::get();
+        $search = trim((string) $request->query('q', ''));
+
+        $posts = Post::with('user')
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($sub) use ($search) {
+                    $sub->where('title', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%");
+                });
+            })
+            ->orderBy('created_at', 'desc')
+            ->paginate(9)
+            ->withQueryString();
+
+        return view('pages.berita', compact('kategoris', 'posts', 'search'));
+    }
+
     public function faq()
     {
         $kategoris = Kategori::get();
@@ -81,8 +104,14 @@ class HomeController extends Controller
 
         $URl = "api.whatsapp.com/send?phone=%T%&text=%M%";
 
-        $kategori = $request['kategori'];
-        $raw_pesan = rawurlencode("Halo... Saya dari tim *".$request['nama_tim']."* Kategori *".$kategori."* ingin bertanya: ".$request['pesan']);
+        $data = $request->validate([
+            'kategori' => ['required', 'string', 'max:100'],
+            'nama_tim' => ['nullable', 'string', 'max:100'],
+            'pesan' => ['required', 'string', 'max:1000'],
+        ]);
+
+        $kategori = $data['kategori'];
+        $raw_pesan = rawurlencode("Halo... Saya dari tim *".($data['nama_tim'] ?? '')."* Kategori *".$kategori."* ingin bertanya: ".$data['pesan']);
 
         if($kategori=="Software Dev" || $kategori=="Business Dev" || $kategori=="Smart City" || $kategori=="PPL" || $kategori=="Bisnis TIK" || $kategori=="PKM-GO" )
         {

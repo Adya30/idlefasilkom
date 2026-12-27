@@ -1,12 +1,11 @@
 @extends('layouts.base')
 
-@section('title', 'IDLE 2026 — Kompetisi ' . $kategori->nama_kategori)
+@section('title', 'IDLE 2026   Kompetisi ' . $kategori->nama_kategori)
 
 @section('css')
-<link rel="stylesheet" href="{{ asset('assets/css/idle-design-system.css') }}">
 <style>
     /* =========================================================
-       Scoped Styling for Bisnis TIK Page — IDLE 2026 Retro Arcade Theme
+       Scoped Styling for Bisnis TIK Page   IDLE 2026 Retro Arcade Theme
        ========================================================= */
     body {
         background-color: var(--color-bg-base, #F8F5FF);
@@ -492,7 +491,7 @@
             <div class="card-kompetisi corner-active p-4 p-md-5 mb-5" data-aos="fade-up" data-aos-duration="850" data-aos-once="true" data-aos-offset="40">
                 <div class="row align-items-center">
                     <div class="col-12">
-                        <h2 class="font-display font-weight-bold mb-3" style="color: var(--color-text-primary); font-size: 1.75rem;">
+                        <h2 class="font-display fw-bold mb-3" style="color: var(--color-text-primary); font-size: 1.75rem;">
                             Tentang Bisnis TIK
                         </h2>
 
@@ -512,7 +511,7 @@
             @else
             <div id="form-pendaftaran" class="cpc-form-container p-4 p-md-5 mb-5" data-aos="fade-up" data-aos-duration="850" data-aos-once="true" data-aos-offset="40">
                 <div class="text-center mb-4">
-                    <h2 class="font-display font-weight-bold" style="font-size: 1.65rem; color: var(--color-text-primary); margin-bottom: 6px;">
+                    <h2 class="font-display fw-bold" style="font-size: 1.65rem; color: var(--color-text-primary); margin-bottom: 6px;">
                         Formulir Registrasi Tim
                     </h2>
                     <p style="color: var(--color-text-secondary); font-size: 0.88rem; margin: 0;">
@@ -653,7 +652,7 @@
 
 @section('js')
 <script>
-    $(document).ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
         $('#btn-add-member').on('click', function() {
             $(this).slideUp(180, function() {
                 $('#wrapper-anggota-3').slideDown(250);

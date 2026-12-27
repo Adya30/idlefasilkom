@@ -1,0 +1,2 @@
+# File submission hanya boleh diunduh lewat route admin yang terautentikasi.
+Require all denied

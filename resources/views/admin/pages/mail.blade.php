@@ -35,7 +35,7 @@
                         </optgroup>
                     </select>
                     <br>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="postDescription">Pesan</label>
                         <textarea class="form-control" name="pesan" rows="10" required></textarea>
                     </div>
@@ -62,7 +62,7 @@
                         </optgroup>
                     </select>
                     <br>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="postDescription">Pesan</label>
                         <textarea class="form-control" name="pesan" rows="10" required></textarea>
                     </div>
@@ -78,14 +78,17 @@
 {{--Custom Javascript--}}
 
 @section('js')
-    <script type="text/javascript" src="{{ asset('assets/admin/js/plugins/select2.min.js') }}"></script>
 
     <script>
-        $('#mahasiswa-select').select2();
+        document.addEventListener('DOMContentLoaded', function () {
+            $('#mahasiswa-select').select2();
+        });
     </script>
 
     <script>
-        $('#tim-select').select2();
+        document.addEventListener('DOMContentLoaded', function () {
+            $('#tim-select').select2();
+        });
     </script>
 
 

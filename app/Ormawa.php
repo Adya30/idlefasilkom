@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -12,6 +13,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Ormawa extends Model
 {
+    use HasUuids;
+
+    public $timestamps = false;
+
     /**
      * @var array
      */
@@ -22,7 +27,7 @@ class Ormawa extends Model
      */
     public function kategoris()
     {
-        return $this->hasMany('App\Kategori', 'id_ormawa');
+        return $this->hasMany(Kategori::class, 'id_ormawa');
     }
 
     /**
@@ -30,6 +35,6 @@ class Ormawa extends Model
      */
     public function users()
     {
-        return $this->hasMany('App\User', 'id_ormawa');
+        return $this->hasMany(User::class, 'id_ormawa');
     }
 }

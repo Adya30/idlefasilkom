@@ -1,6 +1,6 @@
 @extends('layouts.base')
 
-@section('title', 'Daftar Peserta ' . $kategori->nama_kategori . ' — IDLe 2026')
+@section('title', 'Daftar Peserta ' . $kategori->nama_kategori . '   IDLe 2026')
 
 @section('css')
 <style>
@@ -243,7 +243,7 @@
 
 @section('js')
 <script>
-    $(document).ready(function () {
+    document.addEventListener('DOMContentLoaded', function () {
         $('#filterInput').on('keyup', function () {
             var value = $(this).val().toLowerCase().trim();
             $('.row-peserta').each(function () {

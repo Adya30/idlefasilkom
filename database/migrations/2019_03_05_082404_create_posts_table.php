@@ -4,20 +4,22 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePostsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('posts', function (Blueprint $table) {
-            $table->increments('id');
+            $table->uuid('id')->primary();
             $table->string('title');
-            $table->string('description');
-            $table->integer('id_user')->unsigned();
+            $table->string('kategori')->default('Umum');
+            $table->string('tumbnail')->nullable();
+            $table->text('description');
+            $table->uuid('id_user');
             $table->timestamps();
             $table->dateTime('deleted_at')->nullable();
         });
@@ -28,8 +30,8 @@ class CreatePostsTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('posts');
     }
-}
+};

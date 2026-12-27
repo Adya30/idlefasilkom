@@ -1,0 +1,476 @@
+/* ==========================================================================
+   IDLe 2026   Unified Redesign for FAQ & All Competition Branch Pages
+   Replaces legacy Retro Arcade neon styles with clean Bento Indigo (#4c4aa8)
+   & Editorial Competition surfaces (#f8fafc / #ffffff).
+   ========================================================================== */
+
+body:has(.faq-hero),
+body:has(.kompetisi-page-wrapper),
+body:has(.cpc-page-wrapper),
+body:has(.hero) {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    font-family: "DM Sans", var(--font-body), sans-serif !important;
+    --color-bg-base: #f8fafc;
+    --color-bg-section-alt: #f1f5f9;
+    --color-bg-card: #ffffff;
+    --color-bg-input: #f8fafc;
+    --color-cyan-400: #6366f1;
+    --color-cyan-500: #4c4aa8;
+    --color-cyan-600: #3f3d91;
+    --color-cyan-glow: 0 4px 14px rgba(76, 74, 168, 0.25);
+    --color-magenta-400: #334155;
+    --color-magenta-500: #0f172a;
+    --color-magenta-600: #0f172a;
+    --color-magenta-glow: 0 4px 14px rgba(15, 23, 42, 0.2);
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748b;
+    --color-border: #e2e8f0;
+    --color-border-focus: #4c4aa8;
+}
+
+/* ==========================================================================
+   Shared Competition Page Hero & Wrappers (.kompetisi-page-wrapper, .cpc-page-wrapper)
+   ========================================================================== */
+body .kompetisi-page-wrapper,
+body .cpc-page-wrapper {
+    background-color: #f8fafc !important;
+}
+
+body .kompetisi-page-wrapper .kompetisi-hero,
+body .cpc-page-wrapper .cpc-hero {
+    padding: 36px 0 52px !important;
+    background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 60%, #eef0fb 100%) !important;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+body .kompetisi-page-wrapper .kompetisi-hero::before,
+body .cpc-page-wrapper .cpc-hero::before {
+    display: none !important;
+}
+
+body .kompetisi-page-wrapper .kompetisi-title,
+body .cpc-page-wrapper .cpc-title,
+body .kompetisi-page-wrapper h1,
+body .kompetisi-page-wrapper h2,
+body .kompetisi-page-wrapper h3,
+body .cpc-page-wrapper h1,
+body .cpc-page-wrapper h2,
+body .cpc-page-wrapper h3 {
+    font-family: "Outfit", var(--font-display), sans-serif !important;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+body .kompetisi-page-wrapper .kompetisi-subtitle,
+body .cpc-page-wrapper .cpc-subtitle {
+    color: #475569 !important;
+    font-size: 1.02rem;
+    line-height: 1.65;
+}
+
+/* Shared Buttons across Competition & FAQ pages */
+body .btn-idle-primary {
+    background-color: #4c4aa8 !important;
+    border-color: #4c4aa8 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(76, 74, 168, 0.22) !important;
+}
+
+body .btn-idle-primary:hover {
+    background-color: #3f3d91 !important;
+    border-color: #3f3d91 !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 20px rgba(76, 74, 168, 0.28) !important;
+}
+
+body .btn-idle-secondary {
+    background-color: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18) !important;
+}
+
+body .btn-idle-secondary:hover {
+    background-color: #1e293b !important;
+    border-color: #1e293b !important;
+    color: #ffffff !important;
+}
+
+body .btn-idle-outline,
+body .btn-idle-outline-magenta {
+    background-color: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+}
+
+body .btn-idle-outline:hover,
+body .btn-idle-outline-magenta:hover {
+    background-color: #eef0fb !important;
+    border-color: #4c4aa8 !important;
+    color: #4c4aa8 !important;
+    box-shadow: 0 4px 12px rgba(76, 74, 168, 0.12) !important;
+}
+
+/* Poster & Cards inside Competition Pages */
+body .cpc-poster-box,
+body .kompetisi-poster-box,
+body .kompetisi-page-wrapper .card-kompetisi,
+body .cpc-page-wrapper .card-kompetisi,
+body .cpc-form-container,
+body .kompetisi-form-container {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+}
+
+body .cpc-poster-box:hover,
+body .kompetisi-poster-box:hover,
+body .kompetisi-page-wrapper .card-kompetisi:hover,
+body .cpc-page-wrapper .card-kompetisi:hover {
+    border-color: #a5b4fc !important;
+    box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.12) !important;
+}
+
+body .cpc-member-card {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+}
+
+body .cpc-member-card:hover,
+body .cpc-member-card:focus-within {
+    background: #ffffff !important;
+    border-color: #4c4aa8 !important;
+}
+
+/* ==========================================================================
+   FAQ Page Redesign
+   ========================================================================== */
+body .faq-hero {
+    background: linear-gradient(155deg, #4c4aa8 0%, #3730a3 100%) !important;
+    padding: 48px 0 52px !important;
+    border-bottom: 0 !important;
+    margin-bottom: 28px !important;
+    color: #ffffff;
+}
+
+body .faq-hero::before {
+    display: none !important;
+}
+
+body .faq-hero .faq-hero-title {
+    font-family: "Outfit", var(--font-display), sans-serif !important;
+    color: #ffffff !important;
+    font-size: clamp(2rem, 3.6vw, 2.75rem) !important;
+    font-weight: 700 !important;
+}
+
+body .faq-hero .faq-hero-desc {
+    color: rgba(255, 255, 255, 0.88) !important;
+}
+
+body .faq-controls-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08) !important;
+}
+
+body .faq-search-input {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9999px !important;
+}
+
+body .faq-search-input:focus {
+    background: #ffffff !important;
+    border-color: #4c4aa8 !important;
+    box-shadow: 0 0 0 4px rgba(76, 74, 168, 0.14) !important;
+}
+
+body .btn-filter-pill {
+    border: 1px solid #e2e8f0 !important;
+    color: #475569 !important;
+    font-family: "DM Sans", sans-serif !important;
+    font-weight: 600 !important;
+}
+
+body .btn-filter-pill:hover {
+    border-color: #4c4aa8 !important;
+    color: #4c4aa8 !important;
+    background: #eef0fb !important;
+}
+
+body .btn-filter-pill.active,
+body .btn-filter-pill[data-filter="isic"].active {
+    background: #4c4aa8 !important;
+    border-color: #4c4aa8 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(76, 74, 168, 0.25) !important;
+}
+
+body .faq-item {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+}
+
+body .faq-item:hover,
+body .faq-item.active {
+    border-color: #4c4aa8 !important;
+    background: #ffffff !important;
+    box-shadow: 0 10px 24px -8px rgba(76, 74, 168, 0.16) !important;
+}
+
+/* ==========================================================================
+   Berita Index Page (.berita-page)
+   ========================================================================== */
+.berita-page {
+    background-color: #f8fafc;
+    min-height: 75vh;
+}
+
+.berita-hero {
+    background: linear-gradient(155deg, #4c4aa8 0%, #3730a3 100%);
+    color: #ffffff;
+    padding: 48px 0 56px;
+}
+
+.berita-hero-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.berita-hero-title {
+    font-family: "Outfit", var(--font-display), sans-serif;
+    font-size: clamp(2rem, 3.8vw, 2.75rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.berita-hero-desc {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-bottom: 26px;
+}
+
+.berita-search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border-radius: 9999px;
+    padding: 6px 6px 6px 18px;
+    box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.35);
+    color: #64748b;
+}
+
+.berita-search-input {
+    border: 0;
+    background: transparent;
+    width: 100%;
+    font-size: 0.95rem;
+    color: #0f172a;
+    outline: none;
+}
+
+.berita-search-btn {
+    border: 0;
+    border-radius: 9999px;
+    background-color: #4c4aa8;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+}
+
+.berita-search-btn:hover {
+    background-color: #3f3d91;
+}
+
+.berita-list-section {
+    padding: 52px 0 80px;
+}
+
+.berita-filter-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 12px 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.berita-reset-link {
+    color: #4c4aa8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.berita-reset-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Single Post Detail Page (.post-detail-page)
+   ========================================================================== */
+.post-detail-page {
+    background-color: #f8fafc;
+    min-height: 75vh;
+}
+
+.post-detail-hero {
+    background: linear-gradient(180deg, #eef0fb 0%, #f8fafc 100%);
+    padding: 40px 0 32px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.post-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+.post-breadcrumb a {
+    color: #4c4aa8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.post-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.post-detail-title {
+    font-family: "Outfit", var(--font-display), sans-serif;
+    font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0f172a;
+    max-width: 28ch;
+    margin-bottom: 16px;
+}
+
+.post-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: #475569;
+}
+
+.post-meta-pill {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    padding: 4px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #4c4aa8;
+    font-weight: 600;
+}
+
+.post-cat-pill {
+    background: #4c4aa8;
+    color: #ffffff;
+    border-radius: 9999px;
+    padding: 3px 12px;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.post-detail-body-section {
+    padding: 40px 0 80px;
+}
+
+.post-detail-card {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+}
+
+.post-detail-cover {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    background: #f1f5f9;
+}
+
+.post-detail-cover img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    display: block;
+}
+
+.post-detail-content {
+    font-family: "DM Sans", var(--font-body), sans-serif;
+    font-size: 1.025rem;
+    line-height: 1.8;
+    color: #1e293b;
+}
+
+.post-detail-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 16px 0;
+}
+
+.post-detail-footer {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.post-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.post-back-btn:hover {
+    border-color: #4c4aa8;
+    color: #4c4aa8;
+    background: #eef0fb;
+}
+
+@media (max-width: 767.98px) {
+    .post-detail-card {
+        padding: 22px 18px;
+    }
+}

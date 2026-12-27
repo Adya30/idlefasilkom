@@ -21,7 +21,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="tile">
-                <div class="form-group">
+                <div class="mb-3">
                     <a href="{{ route('admin.penyisihan-2.create', ['kategori' => $kategori->kategori ]) }}"
                        class="btn btn-primary"><span class="fa fa-plus"></span>Tambah Peserta Penyisihan 2</a>
                     <a href="{{ route('admin.export.penyisihan-2', ['kategori' => $kategori->id]) }}"
@@ -70,29 +70,28 @@
     {{--<script src="//cdn.datatables.net/1.10.7/js/jquery.dataTables.min.js"></script>--}}
     <script>
         function deletePost(id) {
-            var c = confirm("Are you sure delete this tim?");
-            if (c == true) {
-                url = $('#delete-form').attr('action');
-                url = url.substring(0, url.length - 2) + id;
-                url = $('#delete-form').attr('action', url);
-                // return;
-                $('#delete-form').submit();
-            } else {
+                    var c = confirm("Are you sure delete this tim?");
+                    if (c == true) {
+                        url = $('#delete-form').attr('action');
+                        url = url.substring(0, url.length - 2) + id;
+                        url = $('#delete-form').attr('action', url);
+                        // return;
+                        $('#delete-form').submit();
+                    } else {
 
-            }
-        }
-        function tandaiTim(id) {
-            url = $('#tandai-tim').attr('action');
-            url = url.substring(0, url.length-1) + id;
-            url = $('#tandai-tim').attr('action', url);
-            $('#tandai-tim').submit();
-        }
-    </script>
+                    }
+                }
+                function tandaiTim(id) {
+                    url = $('#tandai-tim').attr('action');
+                    url = url.substring(0, url.length-1) + id;
+                    url = $('#tandai-tim').attr('action', url);
+                    $('#tandai-tim').submit();
+                }</script>
 
     <script>
-        $(document).ready(function () {
-            var kategoriId = {{ $kategori->id }};
-            var isKategoriPAP = kategoriId === 2;
+        document.addEventListener('DOMContentLoaded', function () {
+            var kategoriId = @json($kategori->id);
+            var isKategoriPAP = @json($kategori->isPapCategory());
             $('#tim-table').DataTable({
                 processing: false,
                 serverSide: true,
@@ -123,8 +122,13 @@
                         data: 'submission.data',
                         render: function (data_, type, row) {
                             if (data_ != null) {
-                                data = JSON.parse(data_.replace(/&quot;/g,'"'));
-                                return '<a href="' + data.link + '" class="align-items-center">' + data.link + '</a>';
+                                try {
+                                    var parsed = JSON.parse(data_.replace(/&quot;/g,'"'));
+                                    var link = parsed.link || '';
+                                    return '<a href="' + escapeHtml(safeExternalUrl(link)) + '" target="_blank" rel="noopener noreferrer" class="align-items-center">' + escapeHtml(link) + '</a>';
+                                } catch (e) {
+                                    return "Link Tidak Tersedia";
+                                }
                             } else {
                                 return "Link Tidak Tersedia";
                             }
@@ -142,9 +146,13 @@
                                 }
                             } else {
                                 if (data_ != null) {
-                                console.log(data_.file_path);
-                                    data = JSON.parse(data_.file_path.replace(/&quot;/g,'"'));
-                                    return '<a href="' + data.link2 + '" class="align-items-center">' + data.link2 + '</a>';
+                                    try {
+                                        var parsed = JSON.parse(data_.file_path.replace(/&quot;/g,'"'));
+                                        var link2 = parsed.link2 || '';
+                                        return '<a href="' + escapeHtml(safeExternalUrl(link2)) + '" target="_blank" rel="noopener noreferrer" class="align-items-center">' + escapeHtml(link2) + '</a>';
+                                    } catch (e) {
+                                        return "Link Tidak Tersedia";
+                                    }
                                 } else {
                                     return "Link Tidak Tersedia";
                                 }
@@ -175,9 +183,9 @@
                     {   data: 'starred',
                         render: function (data, type, row) {
                             if (data == 0) {
-                                return "<center><span class='badge badge-light'><i class='fa fa-star-o' title='Tidak ditandai' data-toggle='tooltip'> </i></span></center>";
+                                return "<center><span class='badge text-bg-light'><i class='fa fa-star-o' title='Tidak ditandai' data-bs-toggle='tooltip'> </i></span></center>";
                             } else {
-                                return "<center><span class='badge badge-warning'><i class='fa fa-star' title='Ditandai' data-toggle='tooltip'> </i></span></center>";
+                                return "<center><span class='badge text-bg-warning'><i class='fa fa-star' title='Ditandai' data-bs-toggle='tooltip'> </i></span></center>";
                             }
 
                         }
@@ -185,9 +193,9 @@
                     {
                         data: 'id',
                         render: function (data, type, row) {
-                            content = "<center> <button onclick=\"tandaiTim(" + data + ")\" class=\"btn btn-sm btn-warning fa fa-star\" title='Toogle tanda' data-toggle='tooltip'></button>";
-                            content += "<a href=\"/admin/tim/" + data +"/edit/\" class=\"btn btn-sm btn-info fa fa-pencil\" title='Edit tim' data-toggle='tooltip'></a>";
-                            content += "<button onclick=\"deletePost(" + data + ")\" class=\"btn btn-sm btn-danger fa fa-trash\" title='Hapus' data-toggle='tooltip'></button> </center>";
+                            content = "<center> <button onclick=\"tandaiTim(' + data + ')\" class=\"btn btn-sm btn-warning fa fa-star\" title='Toogle tanda' data-bs-toggle='tooltip'></button>";
+                            content += "<a href=\"/admin/tim/" + data +"/edit/\" class=\"btn btn-sm btn-info fa fa-pencil\" title='Edit tim' data-bs-toggle='tooltip'></a>";
+                            content += "<button onclick=\"deletePost(' + data + ')\" class=\"btn btn-sm btn-danger fa fa-trash\" title='Hapus' data-bs-toggle='tooltip'></button> </center>";
                             return content;
                         }
                     }

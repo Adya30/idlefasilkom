@@ -44,7 +44,7 @@
                             <td>{{ date('d/m/Y H:i', strtotime($post->created_at)) }}</td>
                             <td>
                                 <a href="{{ route('admin.post.edit', ['post' => $post->id]) }}" class="btn btn-info">Edit</a>
-                                <button onclick="deletePost({{ $post->id }})" class="btn btn-danger">Delete</button>
+                                <button onclick="deletePost('{{ $post->id }}')" class="btn btn-danger">Delete</button>
                             </td>
                         </tr>
                         @endforeach
@@ -65,16 +65,15 @@
 @section('js')
     <script>
         function deletePost(id){
-            var c = confirm("Are you sure delete this post?");
-            if(c == true){
-                url = $('#delete-form').attr('action');
-                url = url.substring(0, url.length-2) + id;
-                url = $('#delete-form').attr('action', url);
-                // return;
-                $('#delete-form').submit();
-            } else {
+                    var c = confirm("Are you sure delete this post?");
+                    if(c == true){
+                        url = $('#delete-form').attr('action');
+                        url = url.substring(0, url.length-2) + id;
+                        url = $('#delete-form').attr('action', url);
+                        // return;
+                        $('#delete-form').submit();
+                    } else {
 
-            }
-        }
-    </script>
+                    }
+                }</script>
 @endsection

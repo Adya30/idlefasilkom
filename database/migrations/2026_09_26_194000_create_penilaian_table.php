@@ -4,19 +4,19 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePenilaianTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         if (!Schema::hasTable('penilaian')) {
             Schema::create('penilaian', function (Blueprint $table) {
-                $table->increments('id');
-                $table->integer('id_tim')->unsigned();
+                $table->uuid('id')->primary();
+                $table->uuid('id_tim');
                 $table->integer('babak');
                 $table->integer('nilai');
                 $table->timestamps();
@@ -32,8 +32,8 @@ class CreatePenilaianTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('penilaian');
     }
-}
+};

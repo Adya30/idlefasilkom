@@ -4,18 +4,18 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateFinalistsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('finalists', function (Blueprint $table) {
-            $table->increments('id');
-            $table->integer('id_tim')->unsigned();
+            $table->uuid('id')->primary();
+            $table->uuid('id_tim');
             $table->integer('nilai')->nullable();
             $table->timestamps();
             $table->dateTime('deleted_at')->nullable();
@@ -27,8 +27,8 @@ class CreateFinalistsTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('finalists');
     }
-}
+};

@@ -35,13 +35,13 @@
                 <form method="post" action="{{ route('admin.tim.update', ['tim' => $tim->id]) }}">
                     @csrf
                     @method('PATCH')
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="titlePost">Nama Tim</label>
                         <input class="form-control" id="titlePost" type="text" aria-describedby="titleHelp" name="nama_tim"
                                placeholder="Enter Title" value="{{ $tim->nama_tim }}">
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label for="exampleSelect1">Ketua Tim</label>
                         <select class="form-control" id="" name="ketua">
                             <option value="{{ $tim->mahasiswa->nim }}">{{ $tim->mahasiswa->nama }}</option>

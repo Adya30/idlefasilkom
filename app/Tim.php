@@ -2,8 +2,10 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 /**
  * @property int $id
@@ -21,11 +23,23 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Tim extends Model
 {
-    use SoftDeletes;
+    use HasUuids, SoftDeletes;
     /**
      * @var array
      */
     protected $fillable = ['id_kategori', 'ketua_tim', 'nama_tim', 'submissionid', 'babak', 'starred','created_at', 'updated_at', 'deleted_at'];
+
+    /**
+     * Token submit acak 40 karakter, tidak dapat ditebak dari nama/tanggal.
+     */
+    public static function generateSubmissionToken(): string
+    {
+        do {
+            $token = Str::random(40);
+        } while (Tim::withTrashed()->where('submissionid', $token)->exists());
+
+        return $token;
+    }
 
     public static function createTim($id_kategori, $ketua_tim, $nama_tim)
     {
@@ -33,7 +47,7 @@ class Tim extends Model
             'id_kategori' => $id_kategori,
             'nama_tim' => $nama_tim,
             'ketua_tim' => $ketua_tim->nim,
-            'submissionid' => md5(date('Y-m-d') . '_' . $nama_tim . '_' . $id_kategori),
+            'submissionid' => self::generateSubmissionToken(),
             'babak' => 1
         ]);
 
@@ -44,7 +58,7 @@ class Tim extends Model
     {
         if (Tim::findOrFail($id)->update([
             'babak' => $babak,
-            'submissionid' => md5(date('Y-m-d h:M') . $id . $babak)
+            'submissionid' => self::generateSubmissionToken()
         ])) {
             return true;
         }
@@ -79,7 +93,7 @@ class Tim extends Model
      */
     public function kategori()
     {
-        return $this->belongsTo('App\Kategori', 'id_kategori');
+        return $this->belongsTo(Kategori::class, 'id_kategori');
     }
 
     /**
@@ -87,7 +101,7 @@ class Tim extends Model
      */
     public function mahasiswa()
     {
-        return $this->belongsTo('App\Mahasiswa', 'ketua_tim', 'nim');
+        return $this->belongsTo(Mahasiswa::class, 'ketua_tim', 'nim');
     }
 
     /**
@@ -95,12 +109,12 @@ class Tim extends Model
      */
     public function pesertas()
     {
-        return $this->hasMany('App\Peserta', 'id_tim');
+        return $this->hasMany(Peserta::class, 'id_tim');
     }
 
     public function nilais()
     {
-        return $this->hasMany('App\Penilaian', 'id_tim');
+        return $this->hasMany(Penilaian::class, 'id_tim');
     }
 
     /**
@@ -108,6 +122,6 @@ class Tim extends Model
      */
     public function submissions()
     {
-        return $this->hasMany('App\Submission', 'id_tim');
+        return $this->hasMany(Submission::class, 'id_tim');
     }
 }

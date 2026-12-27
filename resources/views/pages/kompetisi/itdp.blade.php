@@ -38,7 +38,7 @@
        <div class="card-body">
            <div class="row">
                <div class="col-auto col-md-6 align-self-center">
-                  <img class="img-fluid float-right" data-bs-hover-animate="pulse" src="{{asset('assets/img/kategori/'.$kategori->kategori.'.jpg')}}">
+                  <img class="img-fluid float-end" data-bs-hover-animate="pulse" src="{{asset('assets/img/kategori/'.$kategori->kategori.'.jpg')}}">
                </div>
                <div class="col-auto col-md-6">
                    <p class="text-justify">
@@ -58,82 +58,82 @@
                 @csrf
                 <input type="hidden" value="{{ $kategori->id }}" name="kategori">
                 <h2 class="text-center" style="font-family: Nunito, sans-serif;font-weight: bold;color: rgb(255,255,255);">Pendaftaran</h2>
-                <div class="form-group">
+                <div class="mb-3">
                   <label>Nama Tim</label>
                   <input class="form-control" type="text" name="nama_tim" value="{{ old('nama_tim') }}" placeholder="Nama Tim"></div>
                 <div>
-                    <div class="form-row">
+                    <div class="row g-3">
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>Nama Ketua</label>
                               <input class="form-control" type="text" name="nama[]" value="{{ old('nama[0]') }}" required placeholder="Nama Ketua"></div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>NIM Ketua</label>
                               <input class="form-control" type="text" name="nim[]" pattern="[0-9]{12,13}" inputmode="numeric" value="{{ old('nim[0]') }}" required placeholder="NIM Ketua"></div>
                         </div>
                     </div>
-                    <div class="form-row">
+                    <div class="row g-3">
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>Email Ketua</label>
                               <input class="form-control" type="email" name="email[]" value="{{ old('email[0]') }}" required placeholder="Email Ketua"></div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>No. Whatsapp Ketua</label>
                               <input class="form-control" type="text" name="no_hp[]" value="{{ old('no_hp[0]') }}" required placeholder="No. Whatsapp Ketua"></div>
                         </div>
                     </div>
                 </div>
                 <div style="margin-top: 30px;">
-                    <div class="form-row">
+                    <div class="row g-3">
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>Nama Anggota 1</label>
                               <input class="form-control" type="text" name="nama[]" value="{{ old('nama[1]') }}" required placeholder="Nama Anggota 1"></div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>NIM Anggota 1</label>
                               <input class="form-control" type="text" name="nim[]" pattern="[0-9]{12,13}" inputmode="numeric" value="{{ old('nim[1]') }}" required placeholder="NIM Anggota 1"></div>
                         </div>
                     </div>
-                    <div class="form-row">
+                    <div class="row g-3">
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>Email Anggota 1</label>
                               <input class="form-control" type="email" name="email[]" value="{{ old('email[1]') }}" required placeholder="Email Anggota 1"></div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>No. Whatsapp Anggota 1</label>
                               <input class="form-control" type="text" name="no_hp[]" value="{{ old('no_hp[1]') }}" required placeholder="No. Whatsapp Anggota 1"></div>
                         </div>
                     </div>
                 </div>
                 <div style="margin-top: 30px;">
-                    <div class="form-row">
+                    <div class="row g-3">
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>Nama Anggota 2</label>
                               <input class="form-control" type="text" name="nama[]" value="{{ old('nama[2]') }}" placeholder="Nama Anggota 2"></div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>NIM Anggota 2</label>
                               <input class="form-control" type="text" name="nim[]" pattern="[0-9]{12,13}" inputmode="numeric" value="{{ old('nim[2]') }}" placeholder="NIM Anggota 2"></div>
                         </div>
                     </div>
-                    <div class="form-row">
+                    <div class="row g-3">
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>Email Anggota 2</label>
                               <input class="form-control" type="email" name="email[]" value="{{ old('email[2]') }}" placeholder="Email Anggota 2"></div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-group">
+                            <div class="mb-3">
                               <label>No. Whatsapp Anggota 2</label>
                               <input class="form-control" type="text" name="no_hp[]" value="{{ old('no_hp[2]') }}" placeholder="No. Whatsapp Anggota 2"></div>
                         </div>

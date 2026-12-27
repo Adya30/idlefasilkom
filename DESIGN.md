@@ -1,4 +1,4 @@
-# DESIGN.md — IDLE 2026 Website Design System
+# DESIGN.md   IDLE 2026 Website Design System
 
 > **Inspirasi visual:** Tema _retro arcade gaming_ dengan mesin arcade, neon glow, grid synthwave, dan estetika sci-fi futuristik. Website tetap menggunakan **light mode** sebagai base, dengan neon accent sebagai kontras visual yang kuat.
 
@@ -15,23 +15,23 @@
 | `--color-bg-card`        | `#FFFFFF` | `hsl(0, 0%, 100%)`    | Background card                               |
 | `--color-bg-input`       | `#F5F3FF` | `hsl(252, 100%, 97%)` | Background input field                        |
 
-### 1.2 Primary Accent — Cyan (Action)
+### 1.2 Primary Accent   Cyan (Action)
 
 | Token               | Hex                      | HSL                   | Penggunaan                           |
 | ------------------- | ------------------------ | --------------------- | ------------------------------------ |
 | `--color-cyan-400`  | `#22DDEE`                | `hsl(185, 83%, 53%)`  | Hover state, icon fill               |
 | `--color-cyan-500`  | `#00C8DD`                | `hsl(185, 100%, 43%)` | **Primary CTA button, link aktif**   |
 | `--color-cyan-600`  | `#00A8BB`                | `hsl(186, 100%, 37%)` | Button pressed state, teks cyan      |
-| `--color-cyan-glow` | `rgba(0, 200, 221, 0.4)` | —                     | Neon glow shadow pada button/heading |
+| `--color-cyan-glow` | `rgba(0, 200, 221, 0.4)` |                       | Neon glow shadow pada button/heading |
 
-### 1.3 Secondary Accent — Magenta (Highlight)
+### 1.3 Secondary Accent   Magenta (Highlight)
 
 | Token                  | Hex                       | HSL                   | Penggunaan                             |
 | ---------------------- | ------------------------- | --------------------- | -------------------------------------- |
 | `--color-magenta-400`  | `#FF3FD8`                 | `hsl(312, 100%, 62%)` | Badge hover, icon highlight            |
 | `--color-magenta-500`  | `#E800C0`                 | `hsl(312, 100%, 46%)` | **Badge, tag kategori, label penting** |
 | `--color-magenta-600`  | `#C200A0`                 | `hsl(312, 100%, 38%)` | Badge pressed/dark state               |
-| `--color-magenta-glow` | `rgba(232, 0, 192, 0.35)` | —                     | Neon glow shadow pada badge/label      |
+| `--color-magenta-glow` | `rgba(232, 0, 192, 0.35)` |                       | Neon glow shadow pada badge/label      |
 
 ### 1.4 Neutral / Text Colors
 
@@ -182,7 +182,7 @@ Berbasis kelipatan **4px**:
 
 ### 6.1 Navbar
 
-- **Style:** Glassmorphism — `backdrop-filter: blur(16px)`, background `rgba(248, 245, 255, 0.75)`
+- **Style:** Glassmorphism   `backdrop-filter: blur(16px)`, background `rgba(248, 245, 255, 0.75)`
 - **Position:** `fixed-top`, shrink on scroll (padding berkurang)
 - **Border bottom:** `1px solid rgba(221, 213, 240, 0.5)`
 - **Logo:** Logo IDLe 2026, height `44px`
@@ -615,31 +615,31 @@ Berbasis kelipatan **4px**:
 
 ---
 
-## 10. CSS Variables — Master Reference
+## 10. CSS Variables   Master Reference
 
 Tempatkan di `:root` pada file `idle-design-system.css` (atau di `styles.css`):
 
 ```css
 :root {
-    /* === COLORS — Background === */
+    /* === COLORS   Background === */
     --color-bg-base: #f8f5ff;
     --color-bg-section-alt: #f0ecf8;
     --color-bg-card: #ffffff;
     --color-bg-input: #f5f3ff;
 
-    /* === COLORS — Cyan (Primary) === */
+    /* === COLORS   Cyan (Primary) === */
     --color-cyan-400: #22ddee;
     --color-cyan-500: #00c8dd;
     --color-cyan-600: #00a8bb;
     --color-cyan-glow: rgba(0, 200, 221, 0.4);
 
-    /* === COLORS — Magenta (Secondary) === */
+    /* === COLORS   Magenta (Secondary) === */
     --color-magenta-400: #ff3fd8;
     --color-magenta-500: #e800c0;
     --color-magenta-600: #c200a0;
     --color-magenta-glow: rgba(232, 0, 192, 0.35);
 
-    /* === COLORS — Text & Border === */
+    /* === COLORS   Text & Border === */
     --color-text-primary: #0f0a1e;
     --color-text-secondary: #4a3f6b;
     --color-text-muted: #8a7da8;
@@ -647,7 +647,7 @@ Tempatkan di `:root` pada file `idle-design-system.css` (atau di `styles.css`):
     --color-border: #ddd5f0;
     --color-border-focus: #00c8dd;
 
-    /* === COLORS — Dark Surface (Footer) === */
+    /* === COLORS   Dark Surface (Footer) === */
     --color-dark-bg: #0a0714;
     --color-dark-surface: #150e2a;
     --color-dark-border: #2a1f4a;
@@ -741,9 +741,9 @@ Tempatkan di `:root` pada file `idle-design-system.css` (atau di `styles.css`):
 
 - Jangan gunakan neon glow pada **semua elemen sekaligus**
 - Jangan gunakan glitch animation di lebih dari **2 heading per halaman**
-- Jangan gunakan `#00C8DD` sebagai warna teks panjang di atas putih (contrast rendah) — gunakan `--color-cyan-600`
+- Jangan gunakan `#00C8DD` sebagai warna teks panjang di atas putih (contrast rendah)   gunakan `--color-cyan-600`
 - Jangan gunakan font lama: `Nunito`, `Raleway`, `Lora`, `Baloo`
-- Jangan hardcode warna hex di file Blade/CSS individual — selalu gunakan CSS variable
+- Jangan hardcode warna hex di file Blade/CSS individual   selalu gunakan CSS variable
 - Jangan lupa set `background-color: var(--color-bg-base)` pada `body`
 
 ---

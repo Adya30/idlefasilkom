@@ -1,159 +1,103 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AjaxController;
 use App\Http\Controllers\Admin\ExportExcelController;
 use App\Http\Controllers\Admin\KompetisiFinal;
 use App\Http\Controllers\Admin\KompetisiPenyisihan1;
 use App\Http\Controllers\Admin\KompetisiPenyisihan2;
-use App\Http\Controllers\Admin\MahasiswaController;
-use App\Http\Controllers\Admin\PesertaController;
 use App\Http\Controllers\Admin\MailController;
+use App\Http\Controllers\Admin\PesertaController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PostImageController;
 use App\Http\Controllers\Admin\TimController;
-use App\Kategori;
-use App\Mahasiswa;
-use App\Ormawa;
-use App\Penilaian;
-use App\Peserta;
-use App\Post;
-use App\PostImage;
-use App\Submission;
-use App\Tim;
-use App\User;
-use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KompetisiController;
+use App\Http\Controllers\SubmissionController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
-Route::get('/config-cache', function() {
-    Artisan::call('config:cache');
-    return 'Config cache has been cleared';
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/migrate', function() {
-    Artisan::call('migrate', ['--force' => true]);
-    return nl2br(Artisan::output() ?: 'Migration executed successfully.');
-});
+Route::get('/berita', [HomeController::class, 'berita'])->name('berita.index');
+Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
+Route::post('/faq/ask', [HomeController::class, 'ask'])->middleware('throttle:20,1')->name('faq.ask');
 
-Route::get('/', 'HomeController@index')->name('home');
+// Registrasi akun admin publik ditutup. Akun admin hanya dibuat oleh pengelola.
+Auth::routes(['register' => false]);
 
-Route::get('/faq', 'HomeController@faq')->name('faq');
-Route::post('/faq/ask', 'HomeController@ask')->name('faq.ask');
+Route::get('/post/{post}', [PostController::class, 'show'])->name('post.show');
 
-Auth::routes();
+Route::get('/kompetisi/{kategori}', [KompetisiController::class, 'getPagesByCategory'])->name('kompetisi.index');
+Route::post('/kompetisi/{kategori}/store', [KompetisiPenyisihan1::class, 'store'])->middleware('throttle:10,1')->name('kompetisi.store');
+Route::get('/kompetisi/{kategori}/peserta', [KompetisiController::class, 'getPesertasByCategory'])->name('kompetisi.peserta');
 
-// Route::get('/register', 'RegisterController@create')->name('register');
-// Route::get('/register', function(){
-//     // return redirect('/');
-// });
+Route::get('/submit/{token}', [SubmissionController::class, 'getPageSubmit'])->name('kompetisi.submit.index');
+Route::post('/submit/{token}', [SubmissionController::class, 'submitFile'])->middleware('throttle:20,1')->name('kompetisi.submit.store');
 
-Route::get('/post/{post}', 'Admin\PostController@show')->name('post.show');
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('dashboard');
+    Route::get('chpwd', [AdminController::class, 'ChangePassword'])->name('chpwd');
+    Route::post('chpwd', [AdminController::class, 'PostPassword'])->name('post.chpwd');
+    Route::post('kategori/toggle/{kategori}', [AdminController::class, 'toggleKategoriStatus'])->name('kategori.toggle');
+    Route::post('kategori/toggle-all', [AdminController::class, 'toggleAllKategoriStatus'])->name('kategori.toggle-all');
 
-Route::get('/kompetisi/{kategori}', 'KompetisiController@getPagesByCategory')->name('kompetisi.index');
-Route::post('/kompetisi/{kategori}/store', 'Admin\KompetisiPenyisihan1@store')->name('kompetisi.store');
-Route::get('/kompetisi/{kategori}/peserta', 'KompetisiController@getPesertasByCategory')->name('kompetisi.peserta');
+    Route::resource('peserta', PesertaController::class)->parameters(['peserta' => 'peserta']);
+    Route::resource('mahasiswa', PesertaController::class)->parameters(['mahasiswa' => 'peserta']);
+    Route::resource('tim', TimController::class);
+    Route::post('tim/star/{tim}', [TimController::class, 'tandai'])->name('tim.tandai');
+    Route::resource('post-image', PostImageController::class);
 
-Route::get('/submit/{token}', 'SubmissionController@getPageSubmit')->name('kompetisi.submit.index');
-Route::post('/submit/{token}', 'SubmissionController@submitFile')->name('kompetisi.submit.store');
+    Route::get('penyisihan-1/set-nilai', [KompetisiPenyisihan1::class, 'getSetNilaiPages'])->name('penyisihan-1.set-nilai');
+    Route::get('penyisihan-2/set-nilai', [KompetisiPenyisihan2::class, 'getSetNilaiPages'])->name('penyisihan-2.set-nilai');
+    Route::get('final/set-nilai', [KompetisiFinal::class, 'getSetNilaiPages'])->name('final.set-nilai');
+    Route::post('penyisihan-1/destroy/{tim}', [KompetisiPenyisihan1::class, 'destroy'])->name('tim.destroy');
 
+    Route::middleware('ormawa')->group(function () {
+        Route::post('penyisihan-1/store/{kategori}', [KompetisiPenyisihan1::class, 'store'])->name('penyisihan-1.store');
+        Route::post('penyisihan-1/update/{kategori}', [KompetisiPenyisihan1::class, 'update'])->name('penyisihan-1.update');
+        Route::get('penyisihan-1/{kategori}', [KompetisiPenyisihan1::class, 'index'])->name('penyisihan-1.index');
 
-Route::get('/test', function (){
+        Route::post('penyisihan-2/down/{kategori}/{tim}', [KompetisiPenyisihan2::class, 'destroy'])->name('penyisihan-2.destroy');
+        Route::get('penyisihan-2/create/{kategori}', [KompetisiPenyisihan2::class, 'create'])->name('penyisihan-2.create');
+        Route::post('penyisihan-2/store/{kategori}', [KompetisiPenyisihan2::class, 'store'])->name('penyisihan-2.store');
+        Route::get('penyisihan-2/{kategori}', [KompetisiPenyisihan2::class, 'index'])->name('penyisihan-2.index');
 
-    $text = "lorem ipsum dolor sit amet";
-    $mail = app()->make(Snowfire\Beautymail\Beautymail::class);
-    $mail->send('mails.send', compact('text'), function($message){
-        $message
-            ->from('test' . '@idle.ilkom.unej.ac.id')
-            ->to('inisaya7@yahoo.com', 'Miqdadyyy')
-            ->subject('Pesan dari IDLe');
-    });
-});
-
-Route::group(['namespace' => 'Admin', 'as' => 'admin.', 'prefix' => 'admin', 'middleware' =>['auth']], function(){
-
-    Route::get('/', 'AdminController@index')->name('dashboard');
-    Route::get('chpwd', 'AdminController@ChangePassword')->name('chpwd');
-    Route::post('chpwd', 'AdminController@PostPassword')->name('post.chpwd');
-    Route::post('kategori/toggle/{kategori}', 'AdminController@toggleKategoriStatus')->name('kategori.toggle');
-    Route::post('kategori/toggle-all', 'AdminController@toggleAllKategoriStatus')->name('kategori.toggle-all');
-
-    Route::resource('peserta', 'PesertaController')->parameters(['peserta' => 'peserta']);
-    Route::resource('mahasiswa', 'PesertaController')->parameters(['mahasiswa' => 'peserta']);
-    Route::resource('tim', 'TimController');
-    Route::post('tim/star/{tim}', 'TimController@tandai')->name('tim.tandai');
-    Route::resource('post-image', 'PostImageController');
-    Route::get('penyisihan-1/set-nilai', 'KompetisiPenyisihan1@getSetNilaiPages')->name('penyisihan-1.set-nilai');
-    Route::get('penyisihan-2/set-nilai', 'KompetisiPenyisihan2@getSetNilaiPages')->name('penyisihan-2.set-nilai');
-    Route::get('final/set-nilai', 'KompetisiFinal@getSetNilaiPages')->name('final.set-nilai');
-    Route::post('penyisihan-1/destroy/{tim}', 'KompetisiPenyisihan1@destroy')->name('tim.destroy');
-
-    Route::group(['middleware' => ['ormawa']], function (){
-
-
-       // Route::get('penyisihan-1/create/{kategori}', 'KompetisiPenyisihan1@create')->name('penyisihan-1.create');
-        Route::post('penyisihan-1/store/{kategori}', 'KompetisiPenyisihan1@store')->name('penyisihan-1.store');
-        Route::post('penyisihan-1/update/{kategori}', 'KompetisiPenyisihan1@update')->name('penyisihan-1.update');
-        Route::get('penyisihan-1/{kategori}', 'KompetisiPenyisihan1@index')->name('penyisihan-1.index');
-
-        Route::post('penyisihan-2/down/{kategori}/{tim}', 'KompetisiPenyisihan2@destroy')->name('penyisihan-2.destroy');
-        Route::get('penyisihan-2/create/{kategori}', 'KompetisiPenyisihan2@create')->name('penyisihan-2.create');
-        Route::post('penyisihan-2/store/{kategori}', 'KompetisiPenyisihan2@store')->name('penyisihan-2.store');
-//        Route::post('penyisihan-2/update/{kategori}', 'KompetisiPenyisihan2@update')->name('penyisihan-2.update');
-        Route::get('penyisihan-2/{kategori}', 'KompetisiPenyisihan2@index')->name('penyisihan-2.index');
-
-        Route::post('final/down/{kategori}/{tim}', 'KompetisiFinal@destroy')->name('final.destroy');
-        Route::get('final/create/{kategori}', 'KompetisiFinal@create')->name('final.create');
-        Route::post('final/store/{kategori}', 'KompetisiFinal@store')->name('final.store');
-        Route::get('final/gugur/{kategori}', 'KompetisiFinal@createGugur')->name('final.gugur.create');
-        Route::post('final/gugur/{kategori}', 'KompetisiFinal@storeGugur')->name('final.gugur.store');
-//        Route::post('final/update/{kategori}', 'KompetisiFinal@update')->name('final.update');
-        Route::get('final/{kategori}', 'KompetisiFinal@index')->name('final.index');
-
+        Route::post('final/down/{kategori}/{tim}', [KompetisiFinal::class, 'destroy'])->name('final.destroy');
+        Route::get('final/create/{kategori}', [KompetisiFinal::class, 'create'])->name('final.create');
+        Route::post('final/store/{kategori}', [KompetisiFinal::class, 'store'])->name('final.store');
+        Route::get('final/gugur/{kategori}', [KompetisiFinal::class, 'createGugur'])->name('final.gugur.create');
+        Route::post('final/gugur/{kategori}', [KompetisiFinal::class, 'storeGugur'])->name('final.gugur.store');
+        Route::get('final/{kategori}', [KompetisiFinal::class, 'index'])->name('final.index');
     });
 
-    Route::get('ajax/penyisihan-1/{kategori}', 'AjaxController@getPenyisihan1Tim')->name('ajax.penyisihan1');
-    Route::get('ajax/penyisihan-2/{kategori}', 'AjaxController@getPenyisihan2Tim')->name('ajax.penyisihan2');
-    Route::get('ajax/final/{kategori}', 'AjaxController@getFinalTim')->name('ajax.final');
-    Route::get('ajax/pesertas', 'AjaxController@getPesertas')->name('ajax.peserta');
-    Route::get('ajax/mahasiswas', 'AjaxController@getMahasiswas')->name('ajax.mahasiswa');
-    Route::get('ajax/tims', 'AjaxController@getTims')->name('ajax.tim');
-    Route::get('ajax/nilai/{id}/{babak}', 'AjaxController@getNilai')->name('ajax.get-nilai');
-    Route::post('ajax/nilai', 'AjaxController@setNilai')->name('ajax.set-nilai');
-    Route::get('ajax/download/{path}/{type?}', 'AjaxController@downloadFile')->name('ajax.download');
-    Route::get('ajax/images', 'AjaxController@getImages')->name('images.ajax');
+    Route::get('ajax/penyisihan-1/{kategori}', [AjaxController::class, 'getPenyisihan1Tim'])->name('ajax.penyisihan1');
+    Route::get('ajax/penyisihan-2/{kategori}', [AjaxController::class, 'getPenyisihan2Tim'])->name('ajax.penyisihan2');
+    Route::get('ajax/final/{kategori}', [AjaxController::class, 'getFinalTim'])->name('ajax.final');
+    Route::get('ajax/pesertas', [AjaxController::class, 'getPesertas'])->name('ajax.peserta');
+    Route::get('ajax/mahasiswas', [AjaxController::class, 'getMahasiswas'])->name('ajax.mahasiswa');
+    Route::get('ajax/tims', [AjaxController::class, 'getTims'])->name('ajax.tim');
+    Route::get('ajax/nilai/{id}/{babak}', [AjaxController::class, 'getNilai'])->name('ajax.get-nilai');
+    Route::post('ajax/nilai', [AjaxController::class, 'setNilai'])->name('ajax.set-nilai');
+    Route::get('ajax/download/{path}/{type?}', [AjaxController::class, 'downloadFile'])->name('ajax.download');
+    Route::get('ajax/images', [AjaxController::class, 'getImages'])->name('images.ajax');
 
-    Route::get('post/', 'PostController@index')->name('post.index');
-    Route::get('post/create', 'PostController@create')->name('post.create');
-    Route::post('post/store', 'PostController@store')->name('post.store');
-    Route::get('post/{post}/edit', 'PostController@edit')->name('post.edit');
-    Route::post('post/update/{post}', 'PostController@update')->name('post.update');
-    Route::post('post/destroy/{post}', 'PostController@destroy')->name('post.destroy');
+    Route::get('post/', [PostController::class, 'index'])->name('post.index');
+    Route::get('post/create', [PostController::class, 'create'])->name('post.create');
+    Route::post('post/store', [PostController::class, 'store'])->name('post.store');
+    Route::get('post/{post}/edit', [PostController::class, 'edit'])->name('post.edit');
+    Route::post('post/update/{post}', [PostController::class, 'update'])->name('post.update');
+    Route::post('post/destroy/{post}', [PostController::class, 'destroy'])->name('post.destroy');
 
-    Route::get('mail/', 'MailController@getMailPage')->name('mail.page');
-    Route::post('mail/mahasiswa', 'MailController@sendMailMahasiswa')->name('mail.mahasiswa');
-    Route::post('mail/tim', 'MailController@sendMailTim')->name('mail.tim');
-    Route::post('mail/tim-p', 'MailController@sendMailTimParticipation')->name('mail.tim-participation');
+    Route::get('mail/', [MailController::class, 'getMailPage'])->name('mail.page');
+    Route::post('mail/mahasiswa', [MailController::class, 'sendMailMahasiswa'])->name('mail.mahasiswa');
+    Route::post('mail/tim', [MailController::class, 'sendMailTim'])->name('mail.tim');
+    Route::post('mail/tim-p', [MailController::class, 'sendMailTimParticipation'])->name('mail.tim-participation');
 
-    Route::get('export/penyisihan-1/{kategori}', 'ExportExcelController@exportPenyisihan1')->name('export.penyisihan-1');
-    Route::get('export/penyisihan-2/{kategori}', 'ExportExcelController@exportPenyisihan2')->name('export.penyisihan-2');
-    Route::get('export/final/{kategori}', 'ExportExcelController@exportFinal')->name('export.final');
-    Route::get('export/tims', 'ExportExcelController@exportTims')->name('export.tims');
-    Route::get('export/pesertas', 'ExportExcelController@exportPesertas')->name('export.pesertas');
-    Route::get('export/mahasiswas', 'ExportExcelController@exportMahasiswas')->name('export.mahasiswas');
+    Route::get('export/penyisihan-1/{kategori}', [ExportExcelController::class, 'exportPenyisihan1'])->name('export.penyisihan-1');
+    Route::get('export/penyisihan-2/{kategori}', [ExportExcelController::class, 'exportPenyisihan2'])->name('export.penyisihan-2');
+    Route::get('export/final/{kategori}', [ExportExcelController::class, 'exportFinal'])->name('export.final');
+    Route::get('export/tims', [ExportExcelController::class, 'exportTims'])->name('export.tims');
+    Route::get('export/pesertas', [ExportExcelController::class, 'exportPesertas'])->name('export.pesertas');
+    Route::get('export/mahasiswas', [ExportExcelController::class, 'exportMahasiswas'])->name('export.mahasiswas');
 });
-
-Route::get('/testmail', 'Admin\MailController@testing');
-Route::get('email', 'PHPMailerController@email')->name('email');
- 
-Route::post('send-email', 'PHPMailerController@composeEmail')->name('send-email');

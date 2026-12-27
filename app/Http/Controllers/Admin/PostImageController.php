@@ -37,13 +37,24 @@ class PostImageController extends Controller
      */
     public function store(Request $request)
     {
-        $file_name = Storage::disk('post_uploads')->put('/', $request->file('file'));
+        $request->validate([
+            'file' => ['required', 'file', 'mimes:jpeg,jpg,png,gif,webp', 'max:5120'],
+            'title' => ['nullable', 'string', 'max:255'],
+            'name' => ['nullable', 'string', 'max:255'],
+            'tags' => ['nullable', 'string', 'max:255'],
+            'tag' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $file_name = Storage::disk('post_uploads')->putFile('/', $request->file('file'));
+        if (!$file_name) {
+            return redirect()->back()->with('error', 'Upload gagal');
+        }
         $url = '/uploads/files/' . $file_name;
         PostImage::create([
             'url' => $url,
             'thumb' => $url,
-            'tag' => $request->tag,
-            'name' => $request->name
+            'tag' => $request->tags ?? $request->tag,
+            'name' => $request->title ?? $request->name,
         ]);
 
         return redirect()->route('admin.post-image.index')->with('success', 'Upload Berhasil, URL: idle-unej.my.id'.$url);

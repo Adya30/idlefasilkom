@@ -9,6 +9,8 @@ use App\Peserta;
 use App\Tim;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Snowfire\Beautymail\Beautymail;
 
 class KompetisiPenyisihan2 extends Controller
 {
@@ -45,18 +47,19 @@ class KompetisiPenyisihan2 extends Controller
      */
     public function store($id_kategori, Request $request)
     {
-        $tims = $request->tims;
-        if (empty($tims)) {
-            return redirect()->back()->with('error', 'Pilih setidaknya satu tim untuk masuk ke babak 2.');
-        }
-
+        $request->validate(['tims' => ['required', 'array']]);
         $tahap = "tahap 2";
         $kategori = Kategori::where('kategori', $id_kategori)->first();
         if (!$kategori) {
             return redirect()->back()->with('error', 'Kategori tidak ditemukan.');
         }
 
-        $mailer = app()->make(\Snowfire\Beautymail\Beautymail::class);
+        $tims = Tim::where('id_kategori', $kategori->id)->whereIn('id', (array) $request->tims)->pluck('id')->all();
+        if (empty($tims)) {
+            return redirect()->back()->with('error', 'Pilih setidaknya satu tim untuk masuk ke babak 2.');
+        }
+
+        $mailer = app()->make(Beautymail::class);
 
         foreach ($tims as $tim) {
             Tim::updateKompetisi($tim, 2);
@@ -81,9 +84,9 @@ class KompetisiPenyisihan2 extends Controller
                             ->to($email)
                             ->subject('Pengumuman Babak 2 - ' . $kategori->nama_kategori);
                     });
-                    \Log::info('Email pengumuman babak 2 berhasil dikirim ke: ' . $email . ' untuk tim: ' . $nama);
-                } catch (\Exception $e) {
-                    \Log::error('Gagal kirim email babak 2 untuk peserta ' . $email . ' (tim ' . $nama . '): ' . $e->getMessage());
+                    Log::info('Email pengumuman babak 2 berhasil dikirim ke: ' . $email . ' untuk tim: ' . $nama);
+                } catch (\Throwable $e) {
+                    Log::error('Gagal kirim email babak 2 untuk peserta ' . $email . ' (tim ' . $nama . '): ' . $e->getMessage());
                 }
             }
         }
@@ -151,6 +154,10 @@ class KompetisiPenyisihan2 extends Controller
      */
     public function destroy($kategori, $id)
     {
+        $timModel = Tim::with('kategori')->findOrFail($id);
+        if (!Auth::user()->ownsTim($timModel) || ($timModel->kategori->kategori ?? null) !== $kategori) {
+            abort(403, 'Anda tidak memiliki akses ke tim ini.');
+        }
         $tim = Tim::updateKompetisi($id, 1);
         if($tim){
             return redirect()->route('admin.penyisihan-2.index', compact('kategori'));

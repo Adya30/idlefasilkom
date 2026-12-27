@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
-use Yajra\DataTables\DataTables;
+use Yajra\DataTables\Facades\DataTables;
 use App\Http\Controllers\Controller;
 
 
@@ -25,19 +25,39 @@ class AjaxController extends Controller
         return DataTables::of(Post::with('user')->orderBy('created_at', 'desc')->get())->make(true);
     }
 
+    /**
+     * Cari kategori dari id atau slug, lalu pastikan user berhak mengelolanya.
+     */
+    private function resolveKategori($kategori): Kategori
+    {
+        $kat = Kategori::where('id', $kategori)->orWhere('kategori', $kategori)->first();
+        if (!$kat || !Auth::user()->ownsKategori($kat)) {
+            abort(403, 'Anda tidak memiliki akses ke kategori ini.');
+        }
+        return $kat;
+    }
+
     public function getPenyisihan1Tim($kategori)
     {
+        $kategori = $this->resolveKategori($kategori);
         $data = Tim::with('mahasiswa', 'pesertas.mahasiswa', 'submissions')
-            ->where('id_kategori', $kategori)
+            ->where('id_kategori', $kategori->id)
             ->where('babak', '=', 1)
             //            ->orderBy('created_at', 'desc')
             ->get();
         $index = 1;
         foreach ($data as $d) {
             $d->no = $index++;
+            $d->nama_tim = e($d->nama_tim);
+            if ($d->mahasiswa) {
+                $d->mahasiswa->nama = e($d->mahasiswa->nama);
+            }
             $anggota = [];
             foreach ($d->pesertas as $p) {
-                array_push($anggota, $p->mahasiswa->nama);
+                if ($p->mahasiswa) {
+                    $p->mahasiswa->nama = e($p->mahasiswa->nama);
+                    array_push($anggota, $p->mahasiswa->nama);
+                }
             }
 
             $d->submission = Submission::where('token', $d->submissionid)
@@ -52,17 +72,25 @@ class AjaxController extends Controller
 
     public function getPenyisihan2Tim($kategori)
     {
+        $kategori = $this->resolveKategori($kategori);
         $data = Tim::with('mahasiswa', 'pesertas.mahasiswa', 'submissions')
-            ->where('id_kategori', $kategori)
+            ->where('id_kategori', $kategori->id)
             ->where('babak', '=', 2)
             //            ->orderBy('created_at', 'desc')
             ->get();
         $index = 1;
         foreach ($data as $d) {
             $d->no = $index++;
+            $d->nama_tim = e($d->nama_tim);
+            if ($d->mahasiswa) {
+                $d->mahasiswa->nama = e($d->mahasiswa->nama);
+            }
             $anggota = [];
             foreach ($d->pesertas as $p) {
-                array_push($anggota, $p->mahasiswa->nama);
+                if ($p->mahasiswa) {
+                    $p->mahasiswa->nama = e($p->mahasiswa->nama);
+                    array_push($anggota, $p->mahasiswa->nama);
+                }
             }
 
             $d->submission = Submission::where('token', $d->submissionid)
@@ -77,17 +105,25 @@ class AjaxController extends Controller
 
     public function getFinalTim($kategori)
     {
+        $kategori = $this->resolveKategori($kategori);
         $data = Tim::with('mahasiswa', 'pesertas.mahasiswa')
-            ->where('id_kategori', $kategori)
+            ->where('id_kategori', $kategori->id)
             ->where('babak', '=', 3)
             //            ->orderBy('created_at', 'desc')
             ->get();
         $index = 1;
         foreach ($data as $d) {
             $d->no = $index++;
+            $d->nama_tim = e($d->nama_tim);
+            if ($d->mahasiswa) {
+                $d->mahasiswa->nama = e($d->mahasiswa->nama);
+            }
             $anggota = [];
             foreach ($d->pesertas as $p) {
-                array_push($anggota, $p->mahasiswa->nama);
+                if ($p->mahasiswa) {
+                    $p->mahasiswa->nama = e($p->mahasiswa->nama);
+                    array_push($anggota, $p->mahasiswa->nama);
+                }
             }
 
             $d->submission = Submission::where('token', $d->submissionid)
@@ -123,11 +159,11 @@ class AjaxController extends Controller
                     }
                     $item = new \stdClass();
                     $item->no = $no++;
-                    $item->nim = $peserta->mahasiswa->nim;
-                    $item->nama = $peserta->mahasiswa->nama;
-                    $item->nama_tim = $tim->nama_tim;
-                    $item->email = $peserta->mahasiswa->email;
-                    $item->no_hp = $peserta->mahasiswa->no_hp;
+                    $item->nim = e($peserta->mahasiswa->nim);
+                    $item->nama = e($peserta->mahasiswa->nama);
+                    $item->nama_tim = e($tim->nama_tim);
+                    $item->email = e($peserta->mahasiswa->email);
+                    $item->no_hp = e($peserta->mahasiswa->no_hp);
                     $item->id_tim = $tim->id;
                     $pesertas[] = $item;
                 }
@@ -150,6 +186,13 @@ class AjaxController extends Controller
         foreach ($kategoris as $kategori) {
             foreach (Tim::with('mahasiswa', 'kategori')->where('id_kategori', $kategori->id)->get() as $tim) {
                 $tim->no = $no++;
+                $tim->nama_tim = e($tim->nama_tim);
+                if ($tim->mahasiswa) {
+                    $tim->mahasiswa->nama = e($tim->mahasiswa->nama);
+                }
+                if ($tim->kategori) {
+                    $tim->kategori->nama_kategori = e($tim->kategori->nama_kategori);
+                }
                 array_push($tims, $tim);
             }
         }
@@ -160,6 +203,7 @@ class AjaxController extends Controller
     {
         $file = Submission::with('tim.kategori')
             ->where('token', $id)
+            ->orWhere('id', $id)
             ->orderBy('created_at', 'desc')
             ->first();
 
@@ -167,20 +211,36 @@ class AjaxController extends Controller
             return redirect()->back()->with('error', 'File not found');
         }
 
+        // Cegah akses lintas ormawa.
+        if (!Auth::user()->ownsTim($file->tim)) {
+            abort(403, 'Anda tidak memiliki akses ke file ini.');
+        }
+
         $relative_path = $file->file_path;
         $label = '';
 
         if ($type && !empty($file->data)) {
             $extra = json_decode($file->data, true);
-            if (is_array($extra) && isset($extra[$type])) {
+            if (is_array($extra) && isset($extra[$type]) && is_string($extra[$type])) {
                 $relative_path = $extra[$type];
-                $label = '_' . strtoupper($type);
+                $label = '_' . strtoupper(preg_replace('/[^a-zA-Z0-9_-]/', '', (string) $type));
             }
         }
 
-        $file_path = public_path('uploads/' . $relative_path);
+        // File baru disimpan di storage privat; file lama masih di public/uploads.
+        $disk = Storage::disk('public_uploads');
+        if (is_string($relative_path) && $relative_path !== '' && $disk->exists($relative_path)) {
+            $file_path = $disk->path($relative_path);
+        } else {
+            // Fallback file lama di public/uploads, tetap dibatasi ke folder uploads.
+            $legacy_path = realpath(public_path('uploads/' . ltrim(str_replace('\\', '/', (string) $relative_path), '/')));
+            $uploads_root = realpath(public_path('uploads'));
+            $file_path = ($legacy_path && $uploads_root && str_starts_with($legacy_path, $uploads_root . DIRECTORY_SEPARATOR) && is_file($legacy_path))
+                ? $legacy_path
+                : null;
+        }
 
-        if (!file_exists($file_path)) {
+        if (!$file_path || !is_file($file_path)) {
             return redirect()->back()->with('error', 'File not found');
         }
 
@@ -195,7 +255,7 @@ class AjaxController extends Controller
         $name = $kategoriName . '_' . $timName . '_' . $judul . $label;
 
         // Replace karakter ilegal dengan underscore
-        $name = preg_replace('/[\/\\\:\*\?"<>\|]/', '_', $name);
+        $name = preg_replace('/[\/\\\:\*\?"<>\|\r\n]/', '_', $name);
 
         // Tambahkan ekstensi
         $name .= '.' . $extension;
@@ -274,9 +334,14 @@ class AjaxController extends Controller
             return '';
         }
 
+        $tim = Tim::with('kategori')->find($id);
+        if (!$tim || !Auth::user()->ownsTim($tim)) {
+            abort(403);
+        }
+
         $penilaian = Penilaian::select('nilai')
             ->where('id_tim', $id)
-            ->where('babak', $babak)
+            ->where('babak', (int) $babak)
             ->first();
 
         return $penilaian ? (string)$penilaian->nilai : '';
@@ -285,15 +350,17 @@ class AjaxController extends Controller
     public function setNilai(Request $request)
     {
         $request->validate([
-            'tim' => 'required|numeric|min:1',
+            'tim' => 'required|string|exists:tims,id',
             'nilai' => 'required|numeric|min:0|max:100',
-            'babak' => 'required|numeric|min:1'
+            'babak' => 'required|integer|in:1,2,3'
         ]);
 
-        $id = $request->tim;
-        $nilai = $request->nilai;
-        $babak = $request->babak;
-        $status = Penilaian::setNilai($id, $nilai, $babak);
+        $tim = Tim::with('kategori')->find($request->tim);
+        if (!$tim || !Auth::user()->ownsTim($tim)) {
+            abort(403, 'Anda tidak memiliki akses ke tim ini.');
+        }
+
+        $status = Penilaian::setNilai($tim->id, $request->nilai, (int) $request->babak);
         return $status == true ? 1 : 0;
     }
 

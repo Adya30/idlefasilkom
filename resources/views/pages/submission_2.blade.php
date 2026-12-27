@@ -60,14 +60,14 @@
                        <form class="contact-form" role="form" action="{{ route('kompetisi.submit.store', ['token' => $tim->submissionid]) }}" method="POST"  enctype="multipart/form-data">
                            @csrf
 
-                           <div class="form-group">
+                           <div class="mb-3">
                                <label for="" style="float: left;">Judul</label>
                                <input type="text" name="judul" class="form-control" placeholder="Judul" required>
                                <div class="validate"></div>
                            </div>
                            
                            @if ($kategori->kategori != 'uiux')
-                           <div class="form-group">
+                           <div class="mb-3">
                                <label for="" style="float: left;">Link Video Youtube</label>
                                <input type="text" name="link" class="form-control" placeholder="Link Video" required>
                                <div class="validate"></div>
@@ -78,7 +78,7 @@
                            
                            
                            @if($kategori->kategori == "pap")
-                          <div class="form-group">
+                          <div class="mb-3">
                                <label for="" style="float: left;">Link Game Google Drive</label>
                                <input type="text" name="link2" class="form-control" placeholder="Link Google Drive" required>
                                <div class="validate"></div>
@@ -86,14 +86,14 @@
                            @elseif ($kategori->kategori == 'uiux')
                           
                            
-                           <div class="form-group">
+                           <div class="mb-3">
                                <label for="" style="float: left;">Silahkan masukan file (PDF)</label>
                                <input type="file" name="file" class="form-control" id="contact-name" placeholder="File" required>
                            </div>
                             <small style="color:red">Pastikan ukuran file tidak lebih dari 10 Mb.</small>
 
                            @else
-                           <div class="form-group">
+                           <div class="mb-3">
                                <label for="" style="float: left;">Silahkan masukan file (ZIP)</label>
                                <input type="file" name="file" class="form-control" id="contact-name" placeholder="File" required>
                            </div>

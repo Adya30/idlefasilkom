@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mahasiswa;
 use App\Tim;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
 class TimController extends Controller
@@ -50,8 +51,15 @@ class TimController extends Controller
     public function show($id)
     {
         $tim = Tim::with('pesertas.mahasiswa', 'kategori', 'submissions')->findOrFail($id);
-//        return $tim;
+        $this->authorizeTim($tim);
         return view('admin.pages.show_tim', compact('tim'));
+    }
+
+    private function authorizeTim(Tim $tim): void
+    {
+        if (!Auth::user()->ownsTim($tim)) {
+            abort(403, 'Anda tidak memiliki akses ke tim ini.');
+        }
     }
 
     /**
@@ -63,7 +71,8 @@ class TimController extends Controller
     public function edit($id)
     {
         Session::put('last_edit_page_url', url()->previous());
-        $tim = Tim::with('mahasiswa', 'pesertas.mahasiswa')->findOrFail($id);
+        $tim = Tim::with('mahasiswa', 'pesertas.mahasiswa', 'kategori')->findOrFail($id);
+        $this->authorizeTim($tim);
         $pesertas = [];
         foreach($tim->pesertas as $peserta){
             if($peserta->nim != $tim->mahasiswa->nim){
@@ -83,11 +92,23 @@ class TimController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if(count($tim = Tim::where('ketua_tim', $request->ketua)->get()) > 0){
-            if($tim->first()->ketua_tim != $request->ketua){
-                return redirect()->back()->with('error', 'Tidak boleh merangkap sebagai ketua');
-            }
+        $tim = Tim::with('kategori', 'pesertas')->findOrFail($id);
+        $this->authorizeTim($tim);
+
+        $request->validate([
+            'nama_tim' => ['required', 'string', 'max:100', 'regex:/^[^<>]*$/u'],
+            'ketua' => ['required', 'string', 'exists:mahasiswas,nim'],
+        ]);
+
+        $ketua = $tim->pesertas->firstWhere('nim', $request->ketua);
+        if (!$ketua) {
+            return redirect()->back()->with('error', 'Ketua harus anggota tim ini');
         }
+
+        if (Tim::where('ketua_tim', $request->ketua)->where('id', '!=', $tim->id)->exists()) {
+            return redirect()->back()->with('error', 'Tidak boleh merangkap sebagai ketua');
+        }
+
         Tim::updateTim($id, $request->nama_tim, $request->ketua);
         return redirect()->route('admin.tim.index')->with('success', 'Tim Berhasil Diubah');
     }
@@ -100,13 +121,16 @@ class TimController extends Controller
      */
     public function destroy($id)
     {
+        $tim = Tim::with('kategori')->findOrFail($id);
+        $this->authorizeTim($tim);
         Tim::deleteTim($id);
         return redirect()->route('admin.tim.index')->with('success', 'Tim Berhasil Dihapus');
     }
 
     public function tandai($id)
     {
-        $tim = Tim::with('pesertas')->findOrFail($id);
+        $tim = Tim::with('pesertas', 'kategori')->findOrFail($id);
+        $this->authorizeTim($tim);
         if($tim->starred == 0){
             if($tim->update(['starred' => 1])){
                 return redirect()->back();

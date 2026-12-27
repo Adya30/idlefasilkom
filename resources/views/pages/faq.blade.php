@@ -476,7 +476,7 @@
       <i class="fa fa-search faq-search-icon"></i>
       <input type="text" id="faqSearchInput" class="faq-search-input" placeholder="Cari pertanyaan seputar lomba, tema, syarat, timeline, atau aturan...">
     </div>
-    
+
     <div class="faq-filter-pills" id="faqFilterPills">
       <button class="btn-filter-pill active" data-filter="all">Semua Kategori (39)</button>
       <button class="btn-filter-pill" data-filter="itec">ITeC (HIMATIF)</button>
@@ -492,17 +492,17 @@
   <div class="faq-accordion-container" id="faqAccordion">
 
     <!-- ==========================================
-         1. ITeC (HIMATIF) — 11 ITEMS
+         1. ITeC (HIMATIF)   11 ITEMS
          ========================================== -->
     <div class="faq-item" data-category="itec">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-itec-1" aria-expanded="false" aria-controls="faq-itec-1">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-itec-1" aria-expanded="false" aria-controls="faq-itec-1">
         <div class="faq-title-wrap">
           <span class="badge-category badge-itec">ITeC</span>
           <h3 class="faq-question-text">ITeC itu apa sih?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-itec-1" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-itec-1" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           ITeC (Information Technology Competition) merupakan ajang kompetisi antar mahasiswa aktif tingkat Fakultas Ilmu Komputer Universitas Jember yang diselenggarakan oleh HIMATIF (Himpunan Mahasiswa Teknologi Informasi)
         </div>
@@ -510,14 +510,14 @@
     </div>
 
     <div class="faq-item" data-category="itec">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-itec-2" aria-expanded="false" aria-controls="faq-itec-2">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-itec-2" aria-expanded="false" aria-controls="faq-itec-2">
         <div class="faq-title-wrap">
           <span class="badge-category badge-itec">ITeC</span>
           <h3 class="faq-question-text">Kapan pelaksanaan ITeC?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-itec-2" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-itec-2" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Pelaksanaan ITeC 2026 akan dibuka pada tanggal 26 September 2026 hingga 18 Oktober 2026
         </div>
@@ -525,14 +525,14 @@
     </div>
 
     <div class="faq-item" data-category="itec">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-itec-3" aria-expanded="false" aria-controls="faq-itec-3">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-itec-3" aria-expanded="false" aria-controls="faq-itec-3">
         <div class="faq-title-wrap">
           <span class="badge-category badge-itec">ITeC</span>
           <h3 class="faq-question-text">Di ITeC 2026 ini ada berapa cabang bidang perlombaan?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-itec-3" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-itec-3" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           ITeC 2026 ini akan ada 4 cabang bidang lomba, yakni UI/UX Design, IoT, Game Development, dan Animasi
         </div>
@@ -540,14 +540,14 @@
     </div>
 
     <div class="faq-item" data-category="itec">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-itec-4" aria-expanded="false" aria-controls="faq-itec-4">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-itec-4" aria-expanded="false" aria-controls="faq-itec-4">
         <div class="faq-title-wrap">
           <span class="badge-category badge-itec">ITeC</span>
           <h3 class="faq-question-text">Bagaimana cara pendaftaran ITeC?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-itec-4" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-itec-4" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Pendaftaran dilakukan melalui Website IDLe.
         </div>
@@ -555,14 +555,14 @@
     </div>
 
     <div class="faq-item" data-category="itec">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-itec-5" aria-expanded="false" aria-controls="faq-itec-5">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-itec-5" aria-expanded="false" aria-controls="faq-itec-5">
         <div class="faq-title-wrap">
           <span class="badge-category badge-itec">ITeC</span>
           <h3 class="faq-question-text">Apakah pendaftarannya dipungut biaya?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-itec-5" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-itec-5" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Pendaftaran tidak dipungut biaya apapun.
         </div>
@@ -570,14 +570,14 @@
     </div>
 
     <div class="faq-item" data-category="itec">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-itec-6" aria-expanded="false" aria-controls="faq-itec-6">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-itec-6" aria-expanded="false" aria-controls="faq-itec-6">
         <div class="faq-title-wrap">
           <span class="badge-category badge-itec">ITeC</span>
           <h3 class="faq-question-text">Apakah perlombaan ini hanya dikhususkan untuk mahasiswa Program Studi Teknologi Informasi saja?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-itec-6" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-itec-6" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Tidak, ITeC juga merupakan bagian dari IDLe, yang berarti mahasiswa fakultas ilmu komputer bisa daftar, silahkan lihat guidebook ITeC 2026 bagian ketentuan peserta untuk lebih jelas.
         </div>
@@ -585,14 +585,14 @@
     </div>
 
     <div class="faq-item" data-category="itec">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-itec-7" aria-expanded="false" aria-controls="faq-itec-7">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-itec-7" aria-expanded="false" aria-controls="faq-itec-7">
         <div class="faq-title-wrap">
           <span class="badge-category badge-itec">ITeC</span>
           <h3 class="faq-question-text">Apakah ada ketentuan tema dalam setiap kategori perlombaan?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-itec-7" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-itec-7" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Tidak ada. Pada ITeC 2026, tidak terdapat tema khusus atau subtema pada masing-masing kategori perlombaan. Seluruh kategori mengacu pada tema utama kompetisi, yaitu “Digital Innovation for Smart Society: Empowering Sustainable, Inclusive, and Impactful Technology.” Peserta dapat mengembangkan karya sesuai bidang yang diikuti dengan tetap menyesuaikannya dengan tema utama tersebut. Untuk ketentuan lebih lanjut terkait masing-masing bidang perlombaan, dapat dilihat pada guidebook ITeC 2026.
         </div>
@@ -600,14 +600,14 @@
     </div>
 
     <div class="faq-item" data-category="itec">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-itec-8" aria-expanded="false" aria-controls="faq-itec-8">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-itec-8" aria-expanded="false" aria-controls="faq-itec-8">
         <div class="faq-title-wrap">
           <span class="badge-category badge-itec">ITeC</span>
           <h3 class="faq-question-text">Apa hubungannya ITeC dengan GEMASTIK?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-itec-8" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-itec-8" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           GEMASTIK merupakan lomba tingkat nasional, terdapat sub lomba yang merupakan inspirasi dari lomba ITeC. Adanya acara ITeC juga merupakan ajang dalam mempersiapkan mahasiswa mengikuti GEMASTIK.
         </div>
@@ -615,14 +615,14 @@
     </div>
 
     <div class="faq-item" data-category="itec">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-itec-9" aria-expanded="false" aria-controls="faq-itec-9">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-itec-9" aria-expanded="false" aria-controls="faq-itec-9">
         <div class="faq-title-wrap">
           <span class="badge-category badge-itec">ITeC</span>
           <h3 class="faq-question-text">Apakah disediakan template untuk penyusunan proposal?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-itec-9" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-itec-9" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Iya, template disediakan oleh panitia.
         </div>
@@ -630,14 +630,14 @@
     </div>
 
     <div class="faq-item" data-category="itec">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-itec-10" aria-expanded="false" aria-controls="faq-itec-10">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-itec-10" aria-expanded="false" aria-controls="faq-itec-10">
         <div class="faq-title-wrap">
           <span class="badge-category badge-itec">ITeC</span>
           <h3 class="faq-question-text">Dalam satu tim terdiri dari berapa orang?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-itec-10" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-itec-10" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Setiap tim terdiri maksimal 3 orang mahasiswa dan salah satu mahasiswa bertindak sebagai ketua tim.
         </div>
@@ -645,14 +645,14 @@
     </div>
 
     <div class="faq-item" data-category="itec">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-itec-11" aria-expanded="false" aria-controls="faq-itec-11">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-itec-11" aria-expanded="false" aria-controls="faq-itec-11">
         <div class="faq-title-wrap">
           <span class="badge-category badge-itec">ITeC</span>
           <h3 class="faq-question-text">Apakah peserta hanya diperbolehkan mengikuti satu bidang perlombaan saja?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-itec-11" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-itec-11" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Peserta diperbolehkan mengikuti maksimal 2 kategori lomba yang berbeda, tetapi hanya diperkenankan menjadi salah satu ketua tim dari kategori lomba yang diikuti.
         </div>
@@ -660,17 +660,17 @@
     </div>
 
     <!-- ==========================================
-         2. ISIC (HIMASIF) — 12 ITEMS
+         2. ISIC (HIMASIF)   12 ITEMS
          ========================================== -->
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-1" aria-expanded="false" aria-controls="faq-isic-1">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-1" aria-expanded="false" aria-controls="faq-isic-1">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Apa itu kegiatan ISIC?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-1" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-1" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Information System Ideas Competition atau yang biasa dikenal sebagai ISIC merupakan kompetisi bidang IT tingkat fakultas yang dapat diikuti oleh seluruh mahasiswa aktif Fakultas Ilmu Komputer Universitas Jember dan diadakan oleh HIMASIF
         </div>
@@ -678,14 +678,14 @@
     </div>
 
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-2" aria-expanded="false" aria-controls="faq-isic-2">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-2" aria-expanded="false" aria-controls="faq-isic-2">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Apa tujuan dilaksanakannya kegiatan ISIC 2026?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-2" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-2" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Kegiatan ISIC bertujuan sebagai wadah bagi mahasiswa Fakultas Ilmu Komputer Universitas Jember untuk mengembangkan ide dan gagasan mereka dan dapat mengimplementasikannya agar dapat membantu masalah yang ada di lingkungan sekitar serta dapat mempersiapkan mereka ke ajang perlombaan yang lebih besar seperti GEMASTIK.
         </div>
@@ -693,14 +693,14 @@
     </div>
 
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-3" aria-expanded="false" aria-controls="faq-isic-3">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-3" aria-expanded="false" aria-controls="faq-isic-3">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Apakah ada Tema Khusus dalam Perlombaan ISIC 2026 ini?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-3" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-3" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Tema dalam perlombaan ISIC 2026 kali ini yaitu “Dygital Sinergy: Shaping Real Solutions”. Untuk selengkapnya bisa di cek di rulebook ataupun instagram.
         </div>
@@ -708,14 +708,14 @@
     </div>
 
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-4" aria-expanded="false" aria-controls="faq-isic-4">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-4" aria-expanded="false" aria-controls="faq-isic-4">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Berapa cabang bidang lomba yang ada di ISIC 2026?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-4" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-4" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           ISIC sendiri memiliki 3 cabang bidang lomba, yaitu Software Development, Smart City, dan Business Development.
         </div>
@@ -723,14 +723,14 @@
     </div>
 
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-5" aria-expanded="false" aria-controls="faq-isic-5">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-5" aria-expanded="false" aria-controls="faq-isic-5">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Apa saja sih syarat umum mengikuti ISIC 2026?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-5" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-5" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Mahasiswa aktif Fakultas Ilmu Komputer Universitas Jember, tim maksimum 3 peserta (ketua dan anggota), peserta diperbolehkan dari berbagai Angkatan aktif dan program studi, karya yang diperlombakan pada ISIC 2026 tidak diperkenankan mengandung unsur SARA, radikalisme, asusila, dan plagiarisme, serta Ide atau judul lomba yang diajukan hanya berlaku untuk satu bidang perlombaan ISIC dan ide yang diajukan wajib ide baru, dilarang menggunakan ide yang sudah dimenangkan di lomba lain.
         </div>
@@ -738,14 +738,14 @@
     </div>
 
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-6" aria-expanded="false" aria-controls="faq-isic-6">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-6" aria-expanded="false" aria-controls="faq-isic-6">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Ada berapa tahap perlombaan sih di ISIC 2026?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-6" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-6" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           ISIC 2026 memiliki 2 tahapan perlombaan, yaitu Tahap 1/penyisihan yang terdiri dari pengumpulan Proposal dan Poster dan Tahap 2/Final yang terdiri dari pengumpulan PPT Final dan Presentasi Final.
         </div>
@@ -753,14 +753,14 @@
     </div>
 
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-7" aria-expanded="false" aria-controls="faq-isic-7">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-7" aria-expanded="false" aria-controls="faq-isic-7">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Kapan waktu pelaksanaan ISIC 2026 dan tahap-tahapannya?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-7" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-7" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           ISIC 2026 akan dibuka pada tanggal 26 September 2026 sekaligus bersamaan dengan pendaftaran Tim serta Pengumpulan Proposal dan Poster. Tahap 1/Penyisihan berlangsung mulai 26 September - 6 Oktober 2026. Untuk Tahap 2/Final berlangsung mulai 12 - 17 Oktober 2026 untuk pengumpulan PPT Final dan 18 Oktober 2026 untuk Presentasi Final.
         </div>
@@ -768,14 +768,14 @@
     </div>
 
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-8" aria-expanded="false" aria-controls="faq-isic-8">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-8" aria-expanded="false" aria-controls="faq-isic-8">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Bagaimana Cara Mendaftar ISIC 2026</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-8" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-8" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Pendaftaran dilakukan melalui website IDLe.
         </div>
@@ -783,14 +783,14 @@
     </div>
 
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-9" aria-expanded="false" aria-controls="faq-isic-9">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-9" aria-expanded="false" aria-controls="faq-isic-9">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Apakah pendafatarn ISIC 2026 dipungut Biaya</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-9" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-9" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Tidak, pendafatarn ISIC 2026 tidak dipungut biaya apapun.
         </div>
@@ -798,14 +798,14 @@
     </div>
 
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-10" aria-expanded="false" aria-controls="faq-isic-10">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-10" aria-expanded="false" aria-controls="faq-isic-10">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Apa Hubunganya ISIC dengan GEMASTIK?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-10" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-10" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Gemastik merupakan lomba tingkat nasional, terdapat sub lomba yang merupakan inspirasi dari lomba ISIC. Adanya acara ISIC juga merupakan ajang dalam mempersiapkan mahasiswa mengikuti gemastik.
         </div>
@@ -813,14 +813,14 @@
     </div>
 
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-11" aria-expanded="false" aria-controls="faq-isic-11">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-11" aria-expanded="false" aria-controls="faq-isic-11">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Apakah Tamplate Proposal sudah disediakan dan Kapan dibagikan?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-11" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-11" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Sudah, template akan disediakan oleh panitia dan untuk pembagian template sesuai dengan jadwal di website.
         </div>
@@ -828,14 +828,14 @@
     </div>
 
     <div class="faq-item" data-category="isic">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-isic-12" aria-expanded="false" aria-controls="faq-isic-12">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-isic-12" aria-expanded="false" aria-controls="faq-isic-12">
         <div class="faq-title-wrap">
           <span class="badge-category badge-isic">ISIC</span>
           <h3 class="faq-question-text">Apa saja sih benefit mengikuti kegiatan ISIC 2026?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-isic-12" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-isic-12" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Benefit yang bisa kalian dapatkan dari mengikuti kegiatan ISIC 2026 adalah seluruh peserta ISIC 2026 akan mendapatkan e-sertifikat lomba dan bagi pemenang lomba ISIC 2026 juara 1, 2 dan 3 akan mendapatkan penghargaan berupa sertifikat, trophy, dan pembinaan untuk kompetisi GEMASTIK.
         </div>
@@ -843,17 +843,17 @@
     </div>
 
     <!-- ==========================================
-         3. I-COM (HMIF) — 5 ITEMS
+         3. I-COM (HMIF)   5 ITEMS
          ========================================== -->
     <div class="faq-item" data-category="icom">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-icom-1" aria-expanded="false" aria-controls="faq-icom-1">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-icom-1" aria-expanded="false" aria-controls="faq-icom-1">
         <div class="faq-title-wrap">
           <span class="badge-category badge-icom">I-COM</span>
           <h3 class="faq-question-text">ICom: Bagaimana cara untuk berpartisipasi dalam I-COM 2026?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-icom-1" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-icom-1" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Cara berpartisipasi dapat diakses di website IDLe atau klik tautan berikut (link pendaftaran website idle).
         </div>
@@ -861,14 +861,14 @@
     </div>
 
     <div class="faq-item" data-category="icom">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-icom-2" aria-expanded="false" aria-controls="faq-icom-2">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-icom-2" aria-expanded="false" aria-controls="faq-icom-2">
         <div class="faq-title-wrap">
           <span class="badge-category badge-icom">I-COM</span>
           <h3 class="faq-question-text">ICom: Apa saja persyaratan untuk berpartisipasi dalam I-COM 2026?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-icom-2" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-icom-2" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           <ol>
             <li>Merupakan mahasiswa aktif Fakultas Ilmu Komputer Universitas Jember.</li>
@@ -882,14 +882,14 @@
     </div>
 
     <div class="faq-item" data-category="icom">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-icom-3" aria-expanded="false" aria-controls="faq-icom-3">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-icom-3" aria-expanded="false" aria-controls="faq-icom-3">
         <div class="faq-title-wrap">
           <span class="badge-category badge-icom">I-COM</span>
           <h3 class="faq-question-text">ICom: Apakah ada tema khusus dalam perlombaan I-COM 2026 ini?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-icom-3" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-icom-3" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           ICOM 2026 ini memiliki tema “Optimalisasi Peran Generasi Muda Berbasis Inovasi Agroindustri dan Teknologi Digital Menuju Indonesia Emas 2045”
         </div>
@@ -897,14 +897,14 @@
     </div>
 
     <div class="faq-item" data-category="icom">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-icom-4" aria-expanded="false" aria-controls="faq-icom-4">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-icom-4" aria-expanded="false" aria-controls="faq-icom-4">
         <div class="faq-title-wrap">
           <span class="badge-category badge-icom">I-COM</span>
           <h3 class="faq-question-text">ICom: Apakah peserta diperbolehkan mengikuti lebih dari 1 cabang/divisi perlombaan?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-icom-4" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-icom-4" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Peserta Tidak diperbolehkan mengikuti lebih dari 1 cabang/divisi lomba yang berbeda.
         </div>
@@ -912,14 +912,14 @@
     </div>
 
     <div class="faq-item" data-category="icom">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-icom-5" aria-expanded="false" aria-controls="faq-icom-5">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-icom-5" aria-expanded="false" aria-controls="faq-icom-5">
         <div class="faq-title-wrap">
           <span class="badge-category badge-icom">I-COM</span>
           <h3 class="faq-question-text">ICom: Kapan pelaksanaan I-COM 2026?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-icom-5" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-icom-5" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           ICOM 2026 dilaksanakan mulai tanggal 26 september - 15 oktober 2026. Selengkapnya bisa dilihat di Rulebook.
         </div>
@@ -927,17 +927,17 @@
     </div>
 
     <!-- ==========================================
-         4. LAOS ARENA (UKM LAOS) — 11 ITEMS
+         4. LAOS ARENA (UKM LAOS)   11 ITEMS
          ========================================== -->
     <div class="faq-item" data-category="laos">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-laos-1" aria-expanded="false" aria-controls="faq-laos-1">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-laos-1" aria-expanded="false" aria-controls="faq-laos-1">
         <div class="faq-title-wrap">
           <span class="badge-category badge-laos">LAOS Arena</span>
           <h3 class="faq-question-text">LAOS Arena itu apa sih?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-laos-1" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-laos-1" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           LAOS Arena adalah salah satu program kerja UKM LAOS (Linux and Open Source) yang mengadakan kompetisi Capture the Flag (CTF) di tingkat fakultas. LAOS Arena merupakan bentuk persiapan dalam menjaring dan menampung mahasiswa Fakultas Ilmu Komputer Universitas Jember yang memiliki bakat dan minat di bidang Capture the Flag (CTF) sehingga nantinya Mahasiswa Fakultas Ilmu Komputer bisa mendapat pembinaan lebih lanjut di pelatihan CTF UKM LAOS untuk mengikuti berbagai kompetisi di ajang nasional maupun internasional. Kompetisi ini memiliki mekanisme dimana setiap peserta diminta untuk mengumpulkan "bendera" atau "flag" sebanyak-banyaknya dari soal-soal berkaitan dengan keamanan yang telah diberikan.
         </div>
@@ -945,14 +945,14 @@
     </div>
 
     <div class="faq-item" data-category="laos">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-laos-2" aria-expanded="false" aria-controls="faq-laos-2">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-laos-2" aria-expanded="false" aria-controls="faq-laos-2">
         <div class="faq-title-wrap">
           <span class="badge-category badge-laos">LAOS Arena</span>
           <h3 class="faq-question-text">Butuh berapa orang untuk satu tim?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-laos-2" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-laos-2" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Untuk setiap tim bisa 1 hingga 3 orang
         </div>
@@ -960,14 +960,14 @@
     </div>
 
     <div class="faq-item" data-category="laos">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-laos-3" aria-expanded="false" aria-controls="faq-laos-3">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-laos-3" aria-expanded="false" aria-controls="faq-laos-3">
         <div class="faq-title-wrap">
           <span class="badge-category badge-laos">LAOS Arena</span>
           <h3 class="faq-question-text">Kapan pelaksanaan LAOS Arena?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-laos-3" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-laos-3" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Pembukaan LAOS Arena dilaksanakan pada 26 September dan penutupan pada 25 Oktober 2026.
           <ul>
@@ -980,14 +980,14 @@
     </div>
 
     <div class="faq-item" data-category="laos">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-laos-4" aria-expanded="false" aria-controls="faq-laos-4">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-laos-4" aria-expanded="false" aria-controls="faq-laos-4">
         <div class="faq-title-wrap">
           <span class="badge-category badge-laos">LAOS Arena</span>
           <h3 class="faq-question-text">Apakah semua angkatan bisa mendaftar?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-laos-4" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-laos-4" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Tidak, yang hanya bisa mendaftar hanya angkatan 22 sampai 26 saja
         </div>
@@ -995,14 +995,14 @@
     </div>
 
     <div class="faq-item" data-category="laos">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-laos-5" aria-expanded="false" aria-controls="faq-laos-5">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-laos-5" aria-expanded="false" aria-controls="faq-laos-5">
         <div class="faq-title-wrap">
           <span class="badge-category badge-laos">LAOS Arena</span>
           <h3 class="faq-question-text">Untuk peraturan apa saja?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-laos-5" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-laos-5" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           <ol>
             <li>Dilarang melakukan kecurangan saat lomba berlangsung</li>
@@ -1014,14 +1014,14 @@
     </div>
 
     <div class="faq-item" data-category="laos">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-laos-6" aria-expanded="false" aria-controls="faq-laos-6">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-laos-6" aria-expanded="false" aria-controls="faq-laos-6">
         <div class="faq-title-wrap">
           <span class="badge-category badge-laos">LAOS Arena</span>
           <h3 class="faq-question-text">Bagaimana cara untuk mengikuti lomba?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-laos-6" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-laos-6" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Untuk mengikuti kalian dapat mendaftar di website Idle. Selengkapnya bisa dilihat di Rulebook.
         </div>
@@ -1029,14 +1029,14 @@
     </div>
 
     <div class="faq-item" data-category="laos">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-laos-7" aria-expanded="false" aria-controls="faq-laos-7">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-laos-7" aria-expanded="false" aria-controls="faq-laos-7">
         <div class="faq-title-wrap">
           <span class="badge-category badge-laos">LAOS Arena</span>
           <h3 class="faq-question-text">Bagaimana jika ada salah satu anggota yang berhalangan hadir saat final?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-laos-7" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-laos-7" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Kami menyarankan seluruh anggota tim hadir. Namun apabila terdapat kendala yang sangat mendesak seperti sakit parah, berduka, atau memiliki surat perizinan lainnya, babak final wajib dihadiri minimal 1 (satu) orang yang merupakan anggota resmi dari tim tersebut dan tidak boleh diwakilkan oleh tim lain.
         </div>
@@ -1044,14 +1044,14 @@
     </div>
 
     <div class="faq-item" data-category="laos">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-laos-8" aria-expanded="false" aria-controls="faq-laos-8">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-laos-8" aria-expanded="false" aria-controls="faq-laos-8">
         <div class="faq-title-wrap">
           <span class="badge-category badge-laos">LAOS Arena</span>
           <h3 class="faq-question-text">Kategori soal apa saja yang tersedia pada LAOS Arena?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-laos-8" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-laos-8" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           LAOS Arena menyediakan challenge pada kategori Binary Exploitation (PWN), Web Exploitation, Cryptography, Digital Forensics, Reverse Engineering, OSINT, dan Miscellaneous.
         </div>
@@ -1059,14 +1059,14 @@
     </div>
 
     <div class="faq-item" data-category="laos">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-laos-9" aria-expanded="false" aria-controls="faq-laos-9">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-laos-9" aria-expanded="false" aria-controls="faq-laos-9">
         <div class="faq-title-wrap">
           <span class="badge-category badge-laos">LAOS Arena</span>
           <h3 class="faq-question-text">Bagaimana jika peserta terlambat mengumpulkan write-up?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-laos-9" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-laos-9" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Tidak ada toleransi terhadap keterlambatan pengumpulan write-up. Seluruh peserta wajib mengumpulkan write-up sesuai batas waktu yang telah ditentukan oleh panitia LAOS Arena.
         </div>
@@ -1074,14 +1074,14 @@
     </div>
 
     <div class="faq-item" data-category="laos">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-laos-10" aria-expanded="false" aria-controls="faq-laos-10">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-laos-10" aria-expanded="false" aria-controls="faq-laos-10">
         <div class="faq-title-wrap">
           <span class="badge-category badge-laos">LAOS Arena</span>
           <h3 class="faq-question-text">Format apa yang akan digunakan oleh LAOS Arena?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-laos-10" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-laos-10" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Seluruh rangkaian LAOS Arena mulai dari babak penyisihan hingga babak final akan menggunakan format Jeopardy dengan sistem dynamic scoring.
         </div>
@@ -1089,14 +1089,14 @@
     </div>
 
     <div class="faq-item" data-category="laos">
-      <button class="faq-header-btn" type="button" data-toggle="collapse" data-target="#faq-laos-11" aria-expanded="false" aria-controls="faq-laos-11">
+      <button class="faq-header-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq-laos-11" aria-expanded="false" aria-controls="faq-laos-11">
         <div class="faq-title-wrap">
           <span class="badge-category badge-laos">LAOS Arena</span>
           <h3 class="faq-question-text">Apakah AI boleh digunakan selama kompetisi?</h3>
         </div>
         <div class="faq-chevron"><i class="fa fa-chevron-down"></i></div>
       </button>
-      <div id="faq-laos-11" class="collapse" data-parent="#faqAccordion">
+      <div id="faq-laos-11" class="collapse" data-bs-parent="#faqAccordion">
         <div class="faq-body-content">
           Baik pada babak qualification maupun babak final LAOS Arena, peserta hanya diperbolehkan menggunakan AI berbasis chat interface pada layanan free tier sebagai alat brainstorming, referensi, atau analisis. Penggunaan AI Agent, AI CLI, maupun sistem AI yang menyelesaikan challenge secara mandiri tidak diperbolehkan.
         </div>
@@ -1154,7 +1154,7 @@
             <textarea class="idle-input-control" name="pesan" rows="3" required placeholder="Tuliskan pertanyaan Anda secara detail di sini..."></textarea>
           </div>
 
-          <div class="text-right mt-3">
+          <div class="text-end mt-3">
             <button class="btn-idle-wa" type="submit">
               Kirim
             </button>
@@ -1169,7 +1169,7 @@
 
 @section('js')
 <script>
-  $(document).ready(function() {
+  document.addEventListener('DOMContentLoaded', function() {
     // 1. Accordion Active State Toggle
     $('#faqAccordion').on('show.bs.collapse', function (e) {
       $(e.target).closest('.faq-item').addClass('active');
@@ -1211,7 +1211,10 @@
         } else {
           $(this).hide();
           // Collapse if hidden
-          $(this).find('.collapse').collapse('hide');
+          $(this).find('.collapse').each(function () {
+            var instance = bootstrap.Collapse.getInstance(this);
+            if (instance) instance.hide();
+          });
         }
       });
 

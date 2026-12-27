@@ -28,6 +28,20 @@ class LoginController extends Controller
     protected $redirectTo = '/admin';
 
     /**
+     * Maksimal percobaan login sebelum dibatasi sementara.
+     *
+     * @var int
+     */
+    protected $maxAttempts = 5;
+
+    /**
+     * Durasi pembatasan percobaan login (menit).
+     *
+     * @var int
+     */
+    protected $decayMinutes = 1;
+
+    /**
      * Create a new controller instance.
      *
      * @return void

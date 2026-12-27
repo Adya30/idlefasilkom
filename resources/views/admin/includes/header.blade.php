@@ -1,13 +1,22 @@
-<header class="app-header"><a class="app-header__logo" href="{{ url('/') }}">IDLe Admin</a>
-    <!-- Sidebar toggle button--><a class="app-sidebar__toggle" href="#" data-toggle="sidebar"
-                                    aria-label="Hide Sidebar"></a>
-    <!-- Navbar Right Menu-->
-    <ul class="app-nav">
+<header class="app-header">
+    <a class="app-header__logo" href="{{ url('/') }}">
+        <i class="fa fa-gamepad"></i> IDLe Admin
+    </a>
 
-        <!-- User Menu-->
-        <li class="dropdown"><a class="app-nav__item" href="#" data-toggle="dropdown"
-                                aria-label="Open Profile Menu"><i class="fa fa-user-circle-o fa-lg"></i> &nbsp; {{ Auth::user()->name }} <i class="fa fa-caret-down"></i></a>
-            <ul class="dropdown-menu settings-menu dropdown-menu-right">
+    <a class="app-sidebar__toggle" href="#" data-sidebar-toggle aria-label="Tampilkan / sembunyikan sidebar"></a>
+
+    <ul class="app-nav">
+        <li class="dropdown">
+            <a class="app-nav__item" href="#" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Buka menu profil">
+                <i class="fa fa-user-circle-o fa-lg"></i>
+                <span class="app-nav__name">{{ Auth::user()->name }}</span>
+                <i class="fa fa-caret-down"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li class="px-3 py-2 text-muted small">
+                    {{ Auth::user()->email }}
+                </li>
+                <li><hr class="dropdown-divider"></li>
                 <li>
                     <a class="dropdown-item" href="{{ route('logout') }}"
                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">

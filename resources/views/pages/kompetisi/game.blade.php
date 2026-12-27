@@ -1,12 +1,11 @@
 @extends('layouts.base')
 
-@section('title', 'IDLe 2026 — Kompetisi Game Development')
+@section('title', 'IDLe 2026   Kompetisi Game Development')
 
 @section('css')
-<link rel="stylesheet" href="{{ asset('assets/css/idle-design-system.css') }}">
 <style>
     /* =========================================================
-       Scoped Styling for Game Dev Page — IDLE 2026 Retro Arcade Theme
+       Scoped Styling for Game Dev Page   IDLE 2026 Retro Arcade Theme
        ========================================================= */
     body {
         background-color: var(--color-bg-base, #F8F5FF);
@@ -412,8 +411,8 @@
 
                 <div class="col-lg-5 mt-4 mt-lg-0 text-center">
                     <div class="kompetisi-poster-box mx-auto" style="max-width: 460px;">
-                        <img class="kompetisi-poster-img" 
-                             src="{{ asset('assets/img/kategori/gamedev.jpg') }}" 
+                        <img class="kompetisi-poster-img"
+                             src="{{ asset('assets/img/kategori/gamedev.jpg') }}"
                              alt="Poster {{ $kategori->nama_kategori }}"
                              onerror="this.onerror=null; this.src='{{ asset('assets/img/kategori/game.jpg') }}'">
                     </div>
@@ -431,7 +430,7 @@
             <div class="card-kompetisi-info p-4 p-md-5 mb-5">
                 <div class="row align-items-center">
                     <div class="col-12">
-                        <h2 class="font-display font-weight-bold mb-3" style="color: var(--color-text-primary); font-size: 1.75rem;">
+                        <h2 class="font-display fw-bold mb-3" style="color: var(--color-text-primary); font-size: 1.75rem;">
                             Tentang Game Development ITeC 2026
                         </h2>
 
@@ -452,7 +451,7 @@
             @else
             <div id="form-pendaftaran" class="kompetisi-form-container p-4 p-md-5 mb-5">
                 <div class="text-center mb-4">
-                    <h2 class="font-display font-weight-bold" style="font-size: 1.65rem; color: var(--color-text-primary); margin-bottom: 6px;">
+                    <h2 class="font-display fw-bold" style="font-size: 1.65rem; color: var(--color-text-primary); margin-bottom: 6px;">
                         Formulir Registrasi Tim
                     </h2>
                     <p style="color: var(--color-text-secondary); font-size: 0.88rem; margin: 0;">
@@ -593,7 +592,7 @@
 
 @section('js')
 <script>
-    $(document).ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
         $('#btn-add-member').on('click', function() {
             $(this).slideUp(180, function() {
                 $('#wrapper-anggota-3').slideDown(250);

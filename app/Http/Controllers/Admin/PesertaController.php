@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mahasiswa;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PesertaController extends Controller
 {
@@ -45,9 +46,26 @@ class PesertaController extends Controller
      * @param  string  $id
      * @return \Illuminate\Http\Response
      */
+    private function authorizeMahasiswa(Mahasiswa $mahasiswa): void
+    {
+        $user = Auth::user();
+        if ($user->isSuperadmin()) {
+            return;
+        }
+
+        $allowed = $mahasiswa->pesertas->contains(function ($peserta) use ($user) {
+            return $user->ownsTim($peserta->tim);
+        });
+
+        if (!$allowed) {
+            abort(403, 'Anda tidak memiliki akses ke peserta ini.');
+        }
+    }
+
     public function show($id)
     {
         $mahasiswa = Mahasiswa::with('pesertas.tim.kategori')->findOrFail($id);
+        $this->authorizeMahasiswa($mahasiswa);
         return view('admin.pages.show_peserta', compact('mahasiswa'));
     }
 
@@ -59,7 +77,8 @@ class PesertaController extends Controller
      */
     public function edit($id)
     {
-        $mahasiswa = Mahasiswa::findOrFail($id);
+        $mahasiswa = Mahasiswa::with('pesertas.tim.kategori')->findOrFail($id);
+        $this->authorizeMahasiswa($mahasiswa);
         return view('admin.pages.edit_peserta', compact('mahasiswa'));
     }
 
@@ -72,10 +91,13 @@ class PesertaController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $mahasiswa = Mahasiswa::with('pesertas.tim.kategori')->findOrFail($id);
+        $this->authorizeMahasiswa($mahasiswa);
+
         $request->validate([
-            'nama' => 'required',
-            'email' => 'required|email',
-            'no_hp' => 'required',
+            'nama' => ['required', 'string', 'max:100', 'regex:/^[^<>]*$/u'],
+            'email' => 'required|email|max:255',
+            'no_hp' => ['required', 'string', 'max:20', 'regex:/^[0-9+\-\s]+$/'],
         ]);
 
         Mahasiswa::updateMahasiswa($id, $request->nama, $request->email, $request->no_hp);

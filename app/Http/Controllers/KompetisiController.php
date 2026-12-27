@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Kategori;
+use App\Ormawa;
 use App\Tim;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class KompetisiController extends Controller
 {
@@ -14,22 +16,28 @@ class KompetisiController extends Controller
         $kat = Kategori::where('kategori', $kategori)->first();
         if (!$kat) {
             if ($kategori == 'animasi') {
+                $himatif = Ormawa::where('nama_ormawa', 'Himatif')->first();
                 $kat = new Kategori();
-                $kat->id = 99;
-                $kat->id_ormawa = 2; // Himatif
+                $kat->id = (string) Str::uuid7();
+                $kat->id_ormawa = $himatif?->id;
                 $kat->nama_kategori = 'Animasi';
                 $kat->kategori = 'animasi';
+                $kat->setRelation('ormawa', $himatif);
                 return view('pages.kompetisi.animasi', ['kategoris' => $kategoris, 'kategori' => $kat]);
             }
-            return response()->view('errors.404_not_found');
+            abort(404);
         }
-        return view('pages.kompetisi.' . $kat->kategori, ['kategoris' => $kategoris, 'kategori' => $kat]);
+        $view = 'pages.kompetisi.' . $kat->kategori;
+        if (!view()->exists($view)) {
+            abort(404);
+        }
+        return view($view, ['kategoris' => $kategoris, 'kategori' => $kat]);
     }
 
     public function getPagePeserta($kategori)
     {
         if (count(Kategori::where('kategori', $kategori)->get()) <= 0) {
-            return response()->view('errors.404_not_found');
+            abort(404);
         }
         $kategori = Kategori::with('tims')->where('kategori', $kategori)->get()->first();
         return view('pages.peserta_kategori', compact('kategori'));
@@ -68,7 +76,7 @@ class KompetisiController extends Controller
         }
 
         if (!$kat) {
-            return response()->view('errors.404_not_found');
+            abort(404);
         }
         $kategori = $kat;
 

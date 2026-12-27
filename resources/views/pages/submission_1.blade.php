@@ -50,13 +50,13 @@
                             enctype="multipart/form-data">
                             @csrf
 
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label for="" style="float: left;">Judul</label>
                                 <input type="text" name="judul" class="form-control" placeholder="Judul" required>
                                 <div class="validate"></div>
                             </div>
 
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label for="" style="float: left;">Silahkan masukan file (PDF)</label>
                                 <input type="file" name="file" class="form-control" id="contact-name"
                                     placeholder="File" required>
@@ -90,13 +90,13 @@
                             enctype="multipart/form-data">
                             @csrf
 
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label for="" style="float: left;">Judul</label>
                                 <input type="text" name="judul" class="form-control" placeholder="Judul" required>
                                 <div class="validate"></div>
                             </div>
 
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label for="" style="float: left;">Silahkan masukan file (ZIP/RAR)</label>
                                 <input type="file" name="file" class="form-control" id="contact-name"
                                     placeholder="File" required>
@@ -112,7 +112,7 @@
                 </div>
             </div>
         </div>
-        @elseif ($tim->kategori->id_ormawa==1)
+        @elseif ($tim->kategori->isOrmawa('Himasif'))
         <div class="card" style="margin-top: 10px;">
             <div class="card-body">
                 @foreach ($errors->all() as $error)
@@ -130,13 +130,13 @@
                             enctype="multipart/form-data">
                             @csrf
 
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label for="" style="float: left;">Judul</label>
                                 <input type="text" name="judul" class="form-control" placeholder="Judul" required>
                                 <div class="validate"></div>
                             </div>
 
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label for="" style="float: left;">Silahkan masukan file (ZIP/RAR)</label>
                                 <input type="file" name="file" class="form-control" id="contact-name"
                                     placeholder="File" required>
@@ -170,13 +170,13 @@
                             enctype="multipart/form-data">
                             @csrf
 
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label for="" style="float: left;">Judul</label>
                                 <input type="text" name="judul" class="form-control" placeholder="Judul" required>
                                 <div class="validate"></div>
                             </div>
 
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label for="" style="float: left;">Silahkan masukan file (PDF)</label>
                                 <input type="file" name="file" class="form-control" id="contact-name"
                                     placeholder="File" required>
@@ -210,13 +210,13 @@
                         enctype="multipart/form-data">
                         @csrf
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="" style="float: left;">Judul</label>
                             <input type="text" name="judul" class="form-control" placeholder="Judul" required>
                             <div class="validate"></div>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="" style="float: left;">Silahkan masukan file (PDF)</label>
                             <input type="file" name="file" class="form-control" id="contact-name" placeholder="File"
                                 required>

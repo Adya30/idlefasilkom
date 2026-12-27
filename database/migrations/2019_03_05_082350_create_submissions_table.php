@@ -4,18 +4,18 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateSubmissionsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('submissions', function (Blueprint $table) {
-            $table->increments('id');
-            $table->integer('id_tim')->unsigned();
+            $table->uuid('id')->primary();
+            $table->uuid('id_tim');
             $table->string('judul');
             $table->string('file_path');
             $table->timestamps();
@@ -28,8 +28,8 @@ class CreateSubmissionsTable extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('submissions');
     }
-}
+};

@@ -1,0 +1,859 @@
+/* ==========================================================================
+   IDLe 2026   Bento Competition Landing Page (.landing-page)
+   Typography: Outfit (Display & Headings), DM Sans (Body),
+               JetBrains Mono (Ticker/Countdown).
+   ========================================================================== */
+
+body:has(.landing-page) {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    font-family: "DM Sans", var(--font-body), sans-serif !important;
+    --color-bg-base: #ffffff;
+    --color-cyan-600: #4c4aa8;
+    --color-cyan-500: #4c4aa8;
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #475569;
+    --color-border: #e2e8f0;
+}
+
+body:has(.landing-page) ::selection {
+    background-color: #e0e7ff;
+    color: #312e81;
+}
+
+.landing-page {
+    --lp-surface: #ffffff;
+    --lp-surface-alt: #f4f6fb;
+    --lp-indigo: #4c4aa8;
+    --lp-indigo-dark: #3f3d91;
+    --lp-indigo-soft: #eef0fb;
+    --lp-ink: #0f172a;
+    --lp-ink-secondary: #475569;
+    --lp-ink-muted: #64748b;
+    --lp-border: #e2e8f0;
+    --lp-radius-sm: 10px;
+    --lp-radius-md: 14px;
+    --lp-radius-lg: 20px;
+    --lp-shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+    --lp-shadow-md: 0 16px 32px -10px rgba(15, 23, 42, 0.12);
+    --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --lp-font-display: "Outfit", sans-serif;
+    --lp-font-body: "DM Sans", sans-serif;
+    color: var(--lp-ink);
+    font-family: var(--lp-font-body);
+}
+
+.landing-page a:focus-visible,
+.landing-page button:focus-visible {
+    outline: 2px solid var(--lp-indigo);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   1. Bento Hero Section (Exact Reference Grid)
+   ========================================================================== */
+.lp-hero {
+    padding: 14px 0 28px;
+    background-color: #ffffff;
+}
+
+.lp-bento-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.lp-bento-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Top Indigo Feature Card */
+.lp-hero-main-card {
+    background-color: var(--lp-indigo);
+    color: #ffffff;
+    border-radius: var(--lp-radius-lg);
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.lp-hero-title {
+    font-family: var(--lp-font-display) !important;
+    font-size: clamp(2.15rem, 3.6vw, 3rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.lp-hero-title-sub {
+    display: block;
+    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 6px;
+}
+
+.lp-hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 24px;
+    max-width: 44ch;
+}
+
+.lp-hero-cta-wrap {
+    margin-top: auto;
+}
+
+.lp-hero-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 7px 7px 20px;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    color: var(--lp-ink);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: transform 180ms var(--lp-ease), box-shadow 180ms var(--lp-ease);
+}
+
+.lp-hero-pill-btn:hover {
+    color: var(--lp-ink);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+}
+
+.lp-pill-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    background-color: #0f172a;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 180ms var(--lp-ease), background-color 180ms ease;
+}
+
+.lp-hero-pill-btn:hover .lp-pill-arrow {
+    background-color: var(--lp-indigo-dark);
+    transform: translate(1px, -1px);
+}
+
+/* Bottom Split Row */
+.lp-bento-subrow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* FAQ Bento Card */
+.lp-bento-faq-card {
+    position: relative;
+    border-radius: var(--lp-radius-lg);
+    padding: 22px;
+    min-height: 168px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #ffffff;
+    background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(55, 48, 163, 0.82) 100%),
+        url('/assets/img/code.jpg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    transition: transform 200ms var(--lp-ease), box-shadow 200ms var(--lp-ease);
+}
+
+.lp-bento-faq-card:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.35);
+}
+
+.lp-faq-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lp-faq-title {
+    font-family: var(--lp-font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.lp-faq-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.94);
+    color: var(--lp-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 180ms var(--lp-ease);
+}
+
+.lp-bento-faq-card:hover .lp-faq-arrow {
+    transform: translate(2px, -2px);
+}
+
+.lp-faq-sub {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+}
+
+/* Countdown / Info Card */
+.lp-bento-info-card {
+    background-color: var(--lp-indigo-soft);
+    border-radius: var(--lp-radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 168px;
+}
+
+.lp-countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    text-align: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(76, 74, 168, 0.16);
+}
+
+.lp-cd-num {
+    display: block;
+    font-family: var(--lp-font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--lp-ink);
+    line-height: 1.1;
+}
+
+.lp-cd-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--lp-ink-muted);
+    margin-top: 3px;
+}
+
+.lp-bento-info-foot {
+    padding-top: 12px;
+}
+
+.lp-info-date {
+    font-family: var(--lp-font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--lp-ink);
+    margin: 0 0 2px;
+}
+
+.lp-info-loc {
+    font-size: 0.82rem;
+    color: var(--lp-ink-secondary);
+    margin: 0;
+}
+
+/* Right Column: Full-Bleed Slide Card */
+.lp-bento-right {
+    display: flex;
+}
+
+.lp-hero-carousel {
+    position: relative;
+    width: 100%;
+    min-height: 460px;
+    border-radius: var(--lp-radius-lg);
+    overflow: hidden;
+    background: #f4f6fb;
+    border: 1px solid var(--lp-border);
+    box-shadow: var(--lp-shadow-md);
+}
+
+/* Decorative Trophy, Medal, and Coding Backdrop Icons in Hero Slide */
+.lp-slide-backdrop-icons {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.lp-bg-icon {
+    position: absolute;
+    color: rgba(76, 74, 168, 0.11);
+}
+
+.lp-bg-trophy {
+    width: 110px;
+    height: 110px;
+    top: 20px;
+    left: 24px;
+    transform: rotate(-10deg);
+}
+
+.lp-bg-medal {
+    width: 96px;
+    height: 96px;
+    top: 26px;
+    right: 28px;
+    transform: rotate(12deg);
+}
+
+.lp-bg-code {
+    width: 120px;
+    height: 120px;
+    bottom: 22px;
+    right: 30px;
+    transform: rotate(-8deg);
+}
+
+.lp-slide-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eef0fb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 48px 64px;
+}
+
+.lp-slide-full-logo {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    max-height: 290px;
+    max-width: 440px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.1));
+}
+
+.lp-hero-indicators {
+    z-index: 5;
+    margin-bottom: 18px;
+    gap: 6px;
+}
+
+.lp-hero-indicators [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    border: 0;
+    background-color: #cbd5e1;
+    opacity: 1;
+    margin: 0;
+    transition: width 200ms var(--lp-ease), background-color 200ms ease;
+}
+
+.lp-hero-indicators .active {
+    width: 26px;
+    background-color: var(--lp-indigo);
+}
+
+/* ==========================================================================
+   Running Text Ticker (Borderless Gray IDLe 2026)
+   ========================================================================== */
+.lp-ticker {
+    background-color: transparent;
+    border: 0;
+    overflow: hidden;
+    padding: 14px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.lp-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: lp-marquee 26s linear infinite;
+}
+
+.lp-ticker:hover .lp-ticker-track {
+    animation-play-state: paused;
+}
+
+.lp-ticker-group {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    padding-right: 44px;
+    white-space: nowrap;
+}
+
+.lp-ticker-item {
+    font-family: var(--lp-font-display);
+    font-weight: 800;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    letter-spacing: 0.02em;
+    color: #94a3b8;
+    text-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+
+@keyframes lp-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ==========================================================================
+   Penyelenggara & Cabang Lomba Strip (Borderless, One-by-One)
+   ========================================================================== */
+.lp-sponsors {
+    padding: 44px 0 40px;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--lp-border);
+}
+
+.lp-sponsors-title {
+    font-family: var(--lp-font-display) !important;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    text-align: center;
+    color: var(--lp-ink);
+    margin-bottom: 28px;
+}
+
+.lp-sponsors-row {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    align-items: center;
+    gap: 18px;
+}
+
+.lp-sponsor-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.lp-sponsor-item img {
+    height: 56px;
+    width: auto;
+    max-width: 110px;
+    object-fit: contain;
+    display: block;
+    transition: transform 180ms var(--lp-ease);
+}
+
+.lp-sponsor-item:hover img {
+    transform: translateY(-3px);
+}
+
+.lp-sponsor-item span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--lp-ink-secondary);
+    letter-spacing: 0.03em;
+    text-align: center;
+}
+
+@media (max-width: 991.98px) {
+    .lp-sponsors-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .lp-sponsors-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================================================
+   2. Shared Section Header & Surfaces
+   ========================================================================== */
+.lp-section {
+    padding: 80px 0;
+}
+
+.lp-section-competitions {
+    background-color: #f8fafc;
+}
+
+.lp-section-news {
+    background-color: #ffffff;
+    border-top: 1px solid var(--lp-border);
+}
+
+.lp-section-header {
+    max-width: 60ch;
+    margin-bottom: 40px;
+}
+
+.lp-section-title {
+    font-family: var(--lp-font-display) !important;
+    font-size: clamp(1.9rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--lp-ink);
+    margin-bottom: 10px;
+}
+
+.lp-section-subtitle {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--lp-ink-secondary);
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   3. Bidang Lomba Grid + Branch Logo Badge
+   ========================================================================== */
+.lp-comp-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--lp-surface);
+    border: 1px solid var(--lp-border);
+    border-radius: var(--lp-radius-md);
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: var(--lp-shadow-sm);
+    transition: transform 200ms var(--lp-ease), box-shadow 200ms var(--lp-ease), border-color 200ms var(--lp-ease);
+}
+
+.lp-comp-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--lp-shadow-md);
+    border-color: #a5b4fc;
+}
+
+.lp-comp-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background-color: var(--lp-surface-alt);
+    overflow: hidden;
+}
+
+.lp-comp-media > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 300ms var(--lp-ease);
+}
+
+.lp-comp-card:hover .lp-comp-media > img {
+    transform: scale(1.04);
+}
+
+.lp-comp-logo-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 10px;
+    padding: 6px 10px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lp-comp-logo-badge img {
+    height: 28px;
+    width: auto;
+    max-width: 72px;
+    object-fit: contain;
+    display: block;
+}
+
+.lp-comp-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    padding: 18px 20px;
+    gap: 14px;
+}
+
+.lp-comp-title {
+    font-family: var(--lp-font-display) !important;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--lp-ink);
+    margin: 0;
+}
+
+.lp-comp-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--lp-indigo);
+}
+
+.lp-comp-action svg {
+    transition: transform 180ms var(--lp-ease);
+}
+
+.lp-comp-card:hover .lp-comp-action svg {
+    transform: translateX(3px);
+}
+
+/* ==========================================================================
+   4. Berita Terbaru (With Thumbnail Images)
+   ========================================================================== */
+.lp-news-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.lp-news-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    border: 1px solid var(--lp-border);
+    background-color: var(--lp-surface);
+    color: var(--lp-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.lp-news-all-link:hover {
+    border-color: var(--lp-indigo);
+    color: var(--lp-indigo);
+    background-color: var(--lp-indigo-soft);
+}
+
+.lp-news-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background-color: var(--lp-surface);
+    border: 1px solid var(--lp-border);
+    border-radius: var(--lp-radius-md);
+    overflow: hidden;
+    box-shadow: var(--lp-shadow-sm);
+    transition: transform 200ms var(--lp-ease), box-shadow 200ms var(--lp-ease), border-color 200ms var(--lp-ease);
+}
+
+.lp-news-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--lp-shadow-md);
+    border-color: #a5b4fc;
+}
+
+.lp-news-media {
+    display: block;
+    aspect-ratio: 16 / 9;
+    background-color: var(--lp-surface-alt);
+    overflow: hidden;
+}
+
+.lp-news-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 300ms var(--lp-ease);
+}
+
+.lp-news-card:hover .lp-news-media img {
+    transform: scale(1.04);
+}
+
+.lp-news-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px 24px 24px;
+}
+
+.lp-news-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--lp-ink-muted);
+    margin-bottom: 14px;
+}
+
+.lp-news-meta > span:first-child {
+    background-color: var(--lp-indigo-soft);
+    color: var(--lp-indigo);
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 9999px;
+}
+
+.lp-news-title {
+    font-family: var(--lp-font-display) !important;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--lp-ink);
+    margin-bottom: 10px;
+}
+
+.lp-news-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.lp-news-title a:hover {
+    color: var(--lp-indigo);
+}
+
+.lp-news-desc {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--lp-ink-secondary);
+    margin-bottom: 20px;
+}
+
+.lp-news-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--lp-indigo);
+    text-decoration: none;
+}
+
+.lp-news-link svg {
+    transition: transform 180ms var(--lp-ease);
+}
+
+.lp-news-link:hover svg {
+    transform: translateX(3px);
+}
+
+.lp-news-empty {
+    background-color: var(--lp-surface-alt);
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--lp-radius-md);
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--lp-ink-muted);
+}
+
+.lp-pagination {
+    margin-top: 36px;
+    display: flex;
+    justify-content: center;
+}
+
+.lp-pagination .pagination {
+    gap: 6px;
+    margin-bottom: 0;
+}
+
+.lp-pagination .page-link {
+    border-radius: var(--lp-radius-sm);
+    border: 1px solid var(--lp-border);
+    color: var(--lp-ink-secondary);
+    font-weight: 500;
+    padding: 8px 14px;
+}
+
+.lp-pagination .page-item.active .page-link {
+    background-color: var(--lp-indigo);
+    border-color: var(--lp-indigo);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Responsive & Reduced Motion
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    .lp-hero {
+        padding: 12px 0 28px;
+    }
+
+    .lp-bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lp-hero-carousel,
+    .lp-slide-stage {
+        min-height: 360px;
+    }
+
+    .lp-section {
+        padding: 64px 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .lp-bento-subrow {
+        grid-template-columns: 1fr;
+    }
+
+    .lp-hero-main-card {
+        padding: 28px 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-ticker-track {
+        animation: none !important;
+    }
+
+    .lp-hero-pill-btn,
+    .lp-pill-arrow,
+    .lp-bento-faq-card,
+    .lp-faq-arrow,
+    .lp-sponsors-row img,
+    .lp-comp-card,
+    .lp-comp-media > img,
+    .lp-comp-action svg,
+    .lp-news-card,
+    .lp-news-link svg {
+        transition: none !important;
+        transform: none !important;
+    }
+}

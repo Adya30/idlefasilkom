@@ -30,7 +30,7 @@
                     <form action="" method="post" id="nilai-form">
                         @csrf
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="">Nama Tim</label>
                             <select class="form-control" id="tim-select" name="tim">
                                 <optgroup label="Nama Tim">
@@ -42,7 +42,7 @@
                             </select>
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="title">Nilai</label>
                             <input class="form-control" type="text" name="nilai" placeholder="Masukan Nilai" id="nilai">
                         </div>
@@ -62,59 +62,61 @@
 
 @section('js')
     <script>
-        $('#tim-select').change(function () {
-            if (this.value == -1 || this.value == '') {
-                $('#nilai').val('');
-                return;
-            }
-            $.ajax({
-                type: 'GET',
-                url: '/admin/ajax/nilai/' + this.value + '/' + $('#babak-value').val(),
-                success: function (data) {
-                    $('#nilai').val(data);
-                },
-                error: function(){
-                    $('#nilai').val('');
-                }
-            });
-        });
+        document.addEventListener('DOMContentLoaded', function () {
+            $('#tim-select').change(function () {
+                        if (this.value == -1 || this.value == '') {
+                            $('#nilai').val('');
+                            return;
+                        }
+                        $.ajax({
+                            type: 'GET',
+                            url: '/admin/ajax/nilai/' + this.value + '/' + $('#babak-value').val(),
+                            success: function (data) {
+                                $('#nilai').val(data);
+                            },
+                            error: function(){
+                                $('#nilai').val('');
+                            }
+                        });
+                    });
 
-        $('#submit-btn').click(function () {
-            var selectedTim = $('#tim-select').val();
-            var inputNilai = $('#nilai').val();
+                    $('#submit-btn').click(function () {
+                        var selectedTim = $('#tim-select').val();
+                        var inputNilai = $('#nilai').val();
 
-            if (selectedTim == -1 || selectedTim == '') {
-                errorNotification('Error', 'Silakan pilih tim terlebih dahulu');
-                return;
-            }
+                        if (selectedTim == -1 || selectedTim == '') {
+                            errorNotification('Error', 'Silakan pilih tim terlebih dahulu');
+                            return;
+                        }
 
-            if (inputNilai === '' || isNaN(inputNilai)) {
-                errorNotification('Error', 'Silakan masukkan nilai yang valid');
-                return;
-            }
+                        if (inputNilai === '' || isNaN(inputNilai)) {
+                            errorNotification('Error', 'Silakan masukkan nilai yang valid');
+                            return;
+                        }
 
-            $.ajax({
-                type: 'POST',
-                url: '/admin/ajax/nilai',
-                data: $('#nilai-form').serialize(),
-                success: function(data){
-                    if(data == true || data == 1){
-                        successNotification('Success', 'Data berhasil ditambahkan');
-                    } else {
-                        errorNotification('Failed', 'Gagal menyimpan nilai');
-                    }
+                        $.ajax({
+                            type: 'POST',
+                            url: '/admin/ajax/nilai',
+                            data: $('#nilai-form').serialize(),
+                            success: function(data){
+                                if(data == true || data == 1){
+                                    successNotification('Success', 'Data berhasil ditambahkan');
+                                } else {
+                                    errorNotification('Failed', 'Gagal menyimpan nilai');
+                                }
 
-                    $('#tim-select').val(-1);
-                    $('#nilai').val('');
-                },
-                error: function(xhr, status, error){
-                    var message = 'Something Error';
-                    if (xhr.responseJSON && xhr.responseJSON.message) {
-                        message = xhr.responseJSON.message;
-                    }
-                    errorNotification('Error', message);
-                }
-            });
+                                $('#tim-select').val(-1);
+                                $('#nilai').val('');
+                            },
+                            error: function(xhr, status, error){
+                                var message = 'Something Error';
+                                if (xhr.responseJSON && xhr.responseJSON.message) {
+                                    message = xhr.responseJSON.message;
+                                }
+                                errorNotification('Error', message);
+                            }
+                        });
+                    });
         });
     </script>
 @endsection

@@ -14,12 +14,12 @@ class SubmissionController extends Controller
     {
         $kategoris = Kategori::get();
         $tim = Tim::with('kategori')
-            ->where('submissionid', $token)->get()->first();
-        $kategori = Kategori::with('tims')
-            ->where('id', $tim->id_kategori)->get()->first();
+            ->where('submissionid', $token)->first();
         if ($tim == null) {
             abort(404);
         }
+        $kategori = Kategori::with('tims')
+            ->where('id', $tim->id_kategori)->first();
         $submission = Submission::where('token', $token)->orderBy('created_at', 'desc')->first();
 
         if ($tim->babak == 1) {
@@ -68,11 +68,11 @@ class SubmissionController extends Controller
                 $request->file('file')
             );
         } elseif ($tim->babak == 2) {
-            if ($tim->id_kategori == 2) {
+            if ($tim->kategori && $tim->kategori->isPapCategory()) {
                 $request->validate([
                     'judul' => 'required|string|max:255',
-                    'link' => 'required|string|max:255',
-                    'link2' => 'required|string|max:255',
+                    'link' => 'required|string|max:255|url:http,https',
+                    'link2' => 'required|string|max:255|url:http,https',
                 ]);
 
                 $data = json_encode(['link' => $request->link]);
@@ -89,7 +89,7 @@ class SubmissionController extends Controller
                 $request->validate([
                     'file' => 'required|file|max:11263|mimes:pdf,zip,rar',
                     'judul' => 'required|string|max:255',
-                    'link' => 'nullable|string|max:255',
+                    'link' => 'nullable|string|max:255|url:http,https',
                 ], $customMessages);
 
                 $data = json_encode(['link' => $request->link]);
@@ -104,7 +104,7 @@ class SubmissionController extends Controller
                 );
             }
         } else { // final
-            if ($tim->kategori && $tim->kategori->id_ormawa == 2) {
+            if ($tim->kategori && $tim->kategori->isOrmawa('Himatif')) {
                 // Khusus ITeC: 2 file PDF (Proposal Revisi & PPT Presentasi)
                 $request->validate([
                     'judul' => 'required|string|max:255',

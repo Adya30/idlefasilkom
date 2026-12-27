@@ -67,17 +67,16 @@
     {{--<script src="//cdn.datatables.net/1.10.7/js/jquery.dataTables.min.js"></script>--}}
     <script>
         function deletePost(id) {
-            var c = confirm("Are you sure delete this tim?");
-            if (c == true) {
-                url = $('#delete-form').attr('action');
-                url = url.substring(0, url.length - 2) + id;
-                url = $('#delete-form').attr('action', url);
-                // return;
-                $('#delete-form').submit();
-            } else {
+                    var c = confirm("Are you sure delete this tim?");
+                    if (c == true) {
+                        url = $('#delete-form').attr('action');
+                        url = url.substring(0, url.length - 2) + id;
+                        url = $('#delete-form').attr('action', url);
+                        // return;
+                        $('#delete-form').submit();
+                    } else {
 
-            }
-        }
-    </script>
+                    }
+                }</script>
 
 @endsection

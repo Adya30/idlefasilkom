@@ -54,8 +54,9 @@
 {{--Custom Javascript--}}
 
 @section('js')
-    <script type="text/javascript" src="{{ asset('assets/admin/js/plugins/select2.min.js') }}"></script>
     <script>
-        $('#demoSelect').select2();
+        document.addEventListener('DOMContentLoaded', function () {
+            $('#demoSelect').select2();
+        });
     </script>
 @endsection

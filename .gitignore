@@ -11,3 +11,14 @@ npm-debug.log
 yarn-error.log
 /storage/framework/views/*
 !/storage/framework/views/.gitignore
+
+# Agent skills (installed locally, not part of the application)
+/.agents
+/.claude
+/skills-lock.json
+
+# Vite build output
+/public/build
+/public/hot
+/storage/pail
+/public/error_log

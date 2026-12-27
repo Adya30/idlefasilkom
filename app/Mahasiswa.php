@@ -85,7 +85,7 @@ class Mahasiswa extends Model
      */
     public function pesertas()
     {
-        return $this->hasMany('App\Peserta', 'nim', 'nim');
+        return $this->hasMany(Peserta::class, 'nim', 'nim');
     }
 
     /**
@@ -93,6 +93,6 @@ class Mahasiswa extends Model
      */
     public function tims()
     {
-        return $this->hasMany('App\Tim', 'ketua_tim', 'nim');
+        return $this->hasMany(Tim::class, 'ketua_tim', 'nim');
     }
 }

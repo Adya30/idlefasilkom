@@ -21,7 +21,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="tile">
-                <div class="form-group">
+                <div class="mb-3">
                     <a href="{{ route('admin.export.mahasiswas') }}"
                        class="btn btn-success"><span class="fa fa-file-excel-o"></span>Cetak XLS</a>
                 </div>
@@ -58,21 +58,20 @@
     {{--<script src="//cdn.datatables.net/1.10.7/js/jquery.dataTables.min.js"></script>--}}
     <script>
         function deletePost(id) {
-            var c = confirm("Are you sure delete this tim?");
-            if (c == true) {
-                url = $('#delete-form').attr('action');
-                url = url.substring(0, url.length - 2) + id;
-                url = $('#delete-form').attr('action', url);
-                // return;
-                $('#delete-form').submit();
-            } else {
+                    var c = confirm("Are you sure delete this tim?");
+                    if (c == true) {
+                        url = $('#delete-form').attr('action');
+                        url = url.substring(0, url.length - 2) + id;
+                        url = $('#delete-form').attr('action', url);
+                        // return;
+                        $('#delete-form').submit();
+                    } else {
 
-            }
-        }
-    </script>
+                    }
+                }</script>
 
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             $('#tim-table').DataTable({
                 processing: false,
                 serverSide: true,
@@ -93,7 +92,7 @@
                         data: 'nim',
                         render: function (data, type, row) {
                             content = "<a href='/admin/mahasiswa/" + data + "/edit'" + "class='btn btn-info'>Edit</a>";
-                            // content += "<button onclick=\"deletePost(" + data + ")\" class=\"btn btn-danger\">Delete</button>";
+                            // content += "<button onclick=\"deletePost(' + data + ')\" class=\"btn btn-danger\">Delete</button>";
                             return content;
                         }
                     }

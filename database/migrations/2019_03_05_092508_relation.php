@@ -4,14 +4,14 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class Relation extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
      *
      * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::table('users', function(Blueprint $table) {
             $table->foreign('id_ormawa')->references('id')->on('ormawas');
@@ -40,7 +40,7 @@ class Relation extends Migration
         });
 
         Schema::table('finalists', function(Blueprint $table) {
-            $table->foreign('id_tim')->references('id')->on('pesertas');
+            $table->foreign('id_tim')->references('id')->on('tims');
         });
 
 
@@ -51,8 +51,8 @@ class Relation extends Migration
      *
      * @return void
      */
-    public function down()
+    public function down(): void
     {
         //
     }
-}
+};

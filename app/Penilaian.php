@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -16,6 +17,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Penilaian extends Model
 {
+    use HasUuids;
+
     /**
      * The table associated with the model.
      * 
@@ -53,6 +56,6 @@ class Penilaian extends Model
 
     public function tim()
     {
-        return $this->belongsTo('App\Tim', 'id_tim');
+        return $this->belongsTo(Tim::class, 'id_tim');
     }
 }

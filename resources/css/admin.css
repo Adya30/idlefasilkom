@@ -1,0 +1,6 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'datatables.net-bs5/css/dataTables.bootstrap5.min.css';
+@import 'select2/dist/css/select2.min.css';
+@import 'toastr/build/toastr.min.css';
+@import './admin/layout.css';
+@import './admin/auth.css';

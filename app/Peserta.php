@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -18,7 +19,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Peserta extends Model
 {
-    use SoftDeletes;
+    use HasUuids, SoftDeletes;
     /**
      * @var array
      */
@@ -36,7 +37,7 @@ class Peserta extends Model
      */
     public function tim()
     {
-        return $this->belongsTo('App\Tim', 'id_tim');
+        return $this->belongsTo(Tim::class, 'id_tim');
     }
 
     /**
@@ -44,7 +45,7 @@ class Peserta extends Model
      */
     public function mahasiswa()
     {
-        return $this->belongsTo('App\Mahasiswa', 'nim', 'nim');
+        return $this->belongsTo(Mahasiswa::class, 'nim', 'nim');
     }
 
     /**
@@ -52,6 +53,6 @@ class Peserta extends Model
      */
     public function finalists()
     {
-        return $this->hasMany('App\Finalist', 'id_tim');
+        return $this->hasMany(Finalist::class, 'id_tim');
     }
 }

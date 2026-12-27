@@ -21,7 +21,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="tile">
-              <div class="form-group">
+              <div class="mb-3">
                   <a href="{{ route('admin.export.penyisihan-1', ['kategori' => $kategori->id]) }}"
                      class="btn btn-success"><span class="fa fa-file-excel-o"></span>Cetak XLS</a>
               </div>
@@ -66,27 +66,26 @@
     {{--<script src="//cdn.datatables.net/1.10.7/js/jquery.dataTables.min.js"></script>--}}
     <script>
         function deletePost(id) {
-            var c = confirm("Are you sure delete this tim?");
-            if (c == true) {
-                url = $('#delete-form').attr('action');
-                url = url.substring(0, url.length - 2) + id;
-                url = $('#delete-form').attr('action', url);
-                // return;
-                $('#delete-form').submit();
-            } else {
+                    var c = confirm("Are you sure delete this tim?");
+                    if (c == true) {
+                        url = $('#delete-form').attr('action');
+                        url = url.substring(0, url.length - 2) + id;
+                        url = $('#delete-form').attr('action', url);
+                        // return;
+                        $('#delete-form').submit();
+                    } else {
 
-            }
-        }
-        function tandaiTim(id) {
-            url = $('#tandai-tim').attr('action');
-            url = url.substring(0, url.length-1) + id;
-            url = $('#tandai-tim').attr('action', url);
-            $('#tandai-tim').submit();
-        }
-    </script>
+                    }
+                }
+                function tandaiTim(id) {
+                    url = $('#tandai-tim').attr('action');
+                    url = url.substring(0, url.length-1) + id;
+                    url = $('#tandai-tim').attr('action', url);
+                    $('#tandai-tim').submit();
+                }</script>
 
     <script>
-        $(document).ready(function () {
+        document.addEventListener('DOMContentLoaded', function () {
             $('#tim-table').DataTable({
                 processing: false,
                 serverSide: true,
@@ -126,9 +125,9 @@
                     {   data: 'starred',
                         render: function (data, type, row) {
                             if (data == 0) {
-                                return "<center><span class='badge badge-light'><i class='fa fa-star-o' title='Tidak ditandai' data-toggle='tooltip'> </i></span></center>";
+                                return "<center><span class='badge text-bg-light'><i class='fa fa-star-o' title='Tidak ditandai' data-bs-toggle='tooltip'> </i></span></center>";
                             } else {
-                                return "<center><span class='badge badge-warning'><i class='fa fa-star' title='Ditandai' data-toggle='tooltip'> </i></span></center>";
+                                return "<center><span class='badge text-bg-warning'><i class='fa fa-star' title='Ditandai' data-bs-toggle='tooltip'> </i></span></center>";
                             }
 
                         }
@@ -136,9 +135,9 @@
                     {
                         data: 'id',
                         render: function (data, type, row) {
-                          content = "<center> <button onclick=\"tandaiTim(" + data + ")\" class=\"btn btn-sm btn-warning fa fa-star\" title='Toogle tanda' data-toggle='tooltip'></button>";
-                          content += "<a href=\"/admin/tim/" + data +"/edit/\" class=\"btn btn-sm btn-info fa fa-pencil\" title='Edit tim' data-toggle='tooltip'></a>";
-                          content += "<button onclick=\"deletePost(" + data + ")\" class=\"btn btn-sm btn-danger fa fa-trash\" title='Hapus' data-toggle='tooltip'></button> </center>";
+                          content = "<center> <button onclick=\"tandaiTim(' + data + ')\" class=\"btn btn-sm btn-warning fa fa-star\" title='Toogle tanda' data-bs-toggle='tooltip'></button>";
+                          content += "<a href=\"/admin/tim/" + data +"/edit/\" class=\"btn btn-sm btn-info fa fa-pencil\" title='Edit tim' data-bs-toggle='tooltip'></a>";
+                          content += "<button onclick=\"deletePost(' + data + ')\" class=\"btn btn-sm btn-danger fa fa-trash\" title='Hapus' data-bs-toggle='tooltip'></button> </center>";
                             return content;
                         }
                     }

@@ -4,8 +4,10 @@ namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Auth;
 
 class SubmissionMail extends Mailable
@@ -16,26 +18,25 @@ class SubmissionMail extends Mailable
 
     /**
      * Create a new message instance.
-     *
-     * @return void
      */
     public function __construct($data)
     {
         $this->data = $data;
     }
 
-    /**
-     * Build the message.
-     *
-     * @return $this
-     */
-    public function build()
+    public function envelope(): Envelope
     {
-        $sender = Auth::user()->name . '@' . 'idle-2021.me';
-        return $this->from($sender)
-            ->view('mails.submission');
-//            ->with([
-//                'submission_code' => $this->code
-//            ]);
+        $sender = Auth::user()->name . '@idle-2021.me';
+
+        return new Envelope(
+            from: new Address($sender),
+        );
+    }
+
+    public function content(): Content
+    {
+        return new Content(
+            view: 'mails.submission',
+        );
     }
 }

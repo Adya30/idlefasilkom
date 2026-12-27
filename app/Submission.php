@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use App\Tim;
@@ -18,6 +19,8 @@ use App\Tim;
  */
 class Submission extends Model
 {
+    use HasUuids;
+
     /**
      * @var array
      */
@@ -47,8 +50,8 @@ class Submission extends Model
 
     public static function createSubmissionPenyisihan2($id_tim, $judul, $path, $data, $token, $file = ''){
         
-        $tim = Tim::where('id', $id_tim)->get()->first();
-        if ($tim->id_kategori == 2){
+        $tim = Tim::with('kategori')->find($id_tim);
+        if ($tim?->kategori?->isPapCategory()){
             $submission = Submission::create([
                 'id_tim' => $id_tim,
                 'judul' => $judul,
@@ -136,6 +139,6 @@ class Submission extends Model
      */
     public function tim()
     {
-        return $this->belongsTo('App\Tim', 'id_tim');
+        return $this->belongsTo(Tim::class, 'id_tim');
     }
 }
